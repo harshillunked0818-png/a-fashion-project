@@ -24,7 +24,7 @@
     --muted: 174 35% 92%;
     --muted-foreground: 192 22% 42%;
 
-    --accent: 16 92% 62%;
+    --accent: 16 92% 56%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 4 82% 58%;
@@ -35,10 +35,10 @@
     --ring: 174 72% 38%;
 
     --chart-1: 174 72% 38%;
-    --chart-2: 16 92% 62%;
+    --chart-2: 16 92% 56%;
     --chart-3: 199 85% 52%;
     --chart-4: 174 60% 55%;
-    --chart-5: 16 85% 72%;
+    --chart-5: 16 85% 65%;
 
     --radius: 0.85rem;
 
@@ -65,7 +65,7 @@
     --secondary-foreground: 174 40% 90%;
     --muted: 192 45% 18%;
     --muted-foreground: 174 25% 68%;
-    --accent: 16 92% 62%;
+    --accent: 16 92% 56%;
     --accent-foreground: 0 0% 100%;
     --destructive: 4 82% 58%;
     --destructive-foreground: 0 0% 100%;
@@ -73,10 +73,10 @@
     --input: 192 40% 26%;
     --ring: 174 72% 45%;
     --chart-1: 174 72% 45%;
-    --chart-2: 16 92% 62%;
+    --chart-2: 16 92% 56%;
     --chart-3: 199 85% 58%;
     --chart-4: 174 60% 60%;
-    --chart-5: 16 85% 72%;
+    --chart-5: 16 85% 65%;
     --sidebar-background: 192 55% 8%;
     --sidebar-foreground: 174 40% 90%;
     --sidebar-primary: 174 72% 45%;

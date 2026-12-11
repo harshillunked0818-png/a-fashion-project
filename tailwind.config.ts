@@ -15,9 +15,9 @@ export default {
   		},
   		colors: {
   			coral: {
-  				DEFAULT: '#FF7A59',
-  				light: '#FFA88F',
-  				dark: '#E85A38'
+  				DEFAULT: '#F96A47',
+  				light: '#F99A7E',
+  				dark: '#D94E2E'
   			},
   			aqua: {
   				DEFAULT: '#14B8A6',

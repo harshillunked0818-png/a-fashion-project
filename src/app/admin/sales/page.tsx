@@ -345,7 +345,7 @@ export default function AdminSalesPage() {
                     fontSize: 13,
                   }}
                 />
-                <Bar dataKey="orders" fill="#FF7A59" radius={[8, 8, 0, 0]} maxBarSize={44} />
+                <Bar dataKey="orders" fill="#F96A47" radius={[8, 8, 0, 0]} maxBarSize={44} />
               </BarChart>
             </ResponsiveContainer>
           </div>
