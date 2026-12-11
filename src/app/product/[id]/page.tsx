@@ -329,7 +329,7 @@ export default function ProductPage() {
                 type="button"
                 aria-label="Decrease quantity"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary transition hover:bg-accent"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary transition hover:bg-accent sm:h-9 sm:w-9"
               >
                 <Minus className="h-4 w-4" />
               </button>
@@ -338,7 +338,7 @@ export default function ProductPage() {
                 type="button"
                 aria-label="Increase quantity"
                 onClick={() => setQty((q) => Math.min(product.stock || 1, q + 1))}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary transition hover:bg-accent"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary transition hover:bg-accent sm:h-9 sm:w-9"
               >
                 <Plus className="h-4 w-4" />
               </button>

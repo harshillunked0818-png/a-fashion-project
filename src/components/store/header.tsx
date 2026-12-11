@@ -154,7 +154,7 @@ export function Header({ onCartOpen }: { onCartOpen: () => void }) {
               <Link href="/shop?view=wishlist">
                 <Heart className="h-5 w-5" />
                 {wishlist.length > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-coral text-[10px] font-bold text-aqua-dark">
+                  <span className="absolute -top-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-coral text-[10px] font-bold text-white">
                     {wishlist.length}
                   </span>
                 )}
@@ -169,7 +169,7 @@ export function Header({ onCartOpen }: { onCartOpen: () => void }) {
             >
               <ShoppingBag className="h-5 w-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-aqua text-[10px] font-bold text-aqua-dark">
+                <span className="absolute -top-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-aqua text-[10px] font-bold text-white">
                   {cartCount}
                 </span>
               )}

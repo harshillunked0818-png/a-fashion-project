@@ -195,7 +195,7 @@ export function UpiPaymentPanel({
               <button
                 type="button"
                 onClick={copyUpiId}
-                className="flex shrink-0 items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-coral-dark ring-1 ring-coral/40 transition-colors hover:bg-coral/10"
+                className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-card px-3.5 py-1.5 text-xs font-semibold text-coral-dark ring-1 ring-coral/40 transition-colors hover:bg-coral/10 sm:min-h-9"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? "Copied" : "Copy UPI ID"}
@@ -254,7 +254,7 @@ export function UpiPaymentPanel({
           <button
             type="button"
             onClick={onCancel}
-            className="mx-auto flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-destructive"
+            className="mx-auto flex min-h-11 items-center gap-1.5 px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-destructive"
           >
             <X className="h-4 w-4" />
             Cancel UPI payment

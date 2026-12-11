@@ -94,15 +94,15 @@ export function CartDrawer({
                     />
                     <div className="flex min-w-0 flex-1 flex-col">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="truncate font-serif text-[15px] font-semibold text-aqua-dark-dark">
-                          {item.name}
-                        </p>
-                        <button
-                          type="button"
-                          aria-label="Remove item"
-                          onClick={() => removeFromCart(item.productId, item.size, item.color)}
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
-                        >
+                        <p className="truncate font-serif text-[15px] font-semibold text-aqua-dark">
+                            {item.name}
+                          </p>
+                          <button
+                            type="button"
+                            aria-label="Remove item"
+                            onClick={() => removeFromCart(item.productId, item.size, item.color)}
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive sm:h-9 sm:w-9"
+                          >
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
@@ -117,7 +117,7 @@ export function CartDrawer({
                             onClick={() =>
                               updateQty(item.productId, item.size, item.color, item.qty - 1)
                             }
-                            className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary shadow-sm transition hover:bg-aqua/20"
+                            className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary shadow-sm transition hover:bg-aqua/20 sm:h-9 sm:w-9"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -128,7 +128,7 @@ export function CartDrawer({
                             onClick={() =>
                               updateQty(item.productId, item.size, item.color, item.qty + 1)
                             }
-                            className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary shadow-sm transition hover:bg-aqua/20"
+                            className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary shadow-sm transition hover:bg-aqua/20 sm:h-9 sm:w-9"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>

@@ -145,7 +145,7 @@ export default function AdminDiscountsPage() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="rounded-full text-destructive hover:bg-destructive/10"
+                  className="h-11 w-11 rounded-full text-destructive hover:bg-destructive/10 sm:h-10 sm:w-10"
                   onClick={() => {
                     deleteDiscount(d.code);
                     toast.success(`${d.code} deleted`);

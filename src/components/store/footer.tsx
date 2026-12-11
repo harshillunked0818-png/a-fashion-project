@@ -30,7 +30,7 @@ export function Footer() {
             </div>
             <Link
               href={currentOwner ? "/admin" : "/admin/signin"}
-              className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-white/50 transition-colors hover:text-white/85"
+              className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[11px] font-medium text-white/50 transition-colors hover:text-white/85 sm:min-h-0 sm:py-1"
             >
               <Lock className="h-3 w-3" />
               {currentOwner ? "Owner Dashboard" : "Owner access"}

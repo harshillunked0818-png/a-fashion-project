@@ -87,7 +87,7 @@ export default function OwnerSignInPage() {
                   setError(null);
                 }}
                 className={cn(
-                  "rounded-full py-2.5 text-sm font-semibold transition-colors",
+                  "min-h-11 rounded-full py-2.5 text-sm font-semibold transition-colors",
                   mode === "signin"
                     ? "bg-coral text-white shadow"
                     : "text-foreground/60 hover:text-aqua-dark"
@@ -102,7 +102,7 @@ export default function OwnerSignInPage() {
                   setError(null);
                 }}
                 className={cn(
-                  "rounded-full py-2.5 text-sm font-semibold transition-colors",
+                  "min-h-11 rounded-full py-2.5 text-sm font-semibold transition-colors",
                   mode === "signup"
                     ? "bg-coral text-white shadow"
                     : "text-foreground/60 hover:text-aqua-dark"
@@ -181,7 +181,7 @@ export default function OwnerSignInPage() {
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 text-foreground/50 transition-colors hover:text-aqua-dark"
+                  className="absolute top-1/2 right-1 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-foreground/50 transition-colors hover:text-aqua-dark"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
