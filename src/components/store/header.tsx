@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Heart, Menu, Search, ShoppingBag, Sparkles, X } from "lucide-react";
 import { useStore } from "@/lib/store-context";
-import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -21,7 +20,6 @@ const NAV = [
 
 export function Header({ onCartOpen }: { onCartOpen: () => void }) {
   const { cartCount, settings, wishlist } = useStore();
-  const { currentOwner } = useAuth();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -81,13 +79,6 @@ export function Header({ onCartOpen }: { onCartOpen: () => void }) {
                       {item.label}
                     </Link>
                   ))}
-                  <Link
-                    href={currentOwner ? "/admin" : "/admin/signin"}
-                    onClick={() => setMobileOpen(false)}
-                    className="mt-6 px-3 text-[11px] font-medium text-foreground/40 transition-colors hover:text-foreground/70"
-                  >
-                    {currentOwner ? "Owner Dashboard" : "Owner access"}
-                  </Link>
                 </div>
               </SheetContent>
             </Sheet>
@@ -174,21 +165,6 @@ export function Header({ onCartOpen }: { onCartOpen: () => void }) {
                 </span>
               )}
             </Button>
-            {currentOwner && (
-              <Button
-                asChild
-                className="ml-1 hidden rounded-full bg-coral px-4 text-white shadow-md shadow-black/20 hover:bg-coral-dark md:inline-flex"
-              >
-                <Link href="/admin">
-                  <span className="flex items-center gap-2">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white font-serif text-[11px] font-bold text-coral-dark">
-                      {currentOwner.name.charAt(0).toUpperCase()}
-                    </span>
-                    Owner
-                  </span>
-                </Link>
-              </Button>
-            )}
           </div>
         </div>
       </div>
