@@ -17,6 +17,7 @@ import {
 import { useStore } from "@/lib/store-context";
 import type { Order, PaymentMethod } from "@/lib/types";
 import { formatINR } from "@/lib/format";
+import { UpiPaymentPanel } from "@/components/store/upi-payment-panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,7 +25,7 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
-type Step = "details" | "processing" | "success";
+type Step = "details" | "upi" | "processing" | "success";
 
 function formatCardNumber(v: string) {
   return v
@@ -58,7 +59,7 @@ export default function CheckoutPage() {
 
   const [payment, setPayment] = useState<PaymentMethod>("card");
   const [card, setCard] = useState({ number: "", name: "", expiry: "", cvv: "" });
-  const [upiId, setUpiId] = useState("");
+  const [upiRef, setUpiRef] = useState("");
 
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; percent: number } | null>(
@@ -136,12 +137,37 @@ export default function CheckoutPage() {
       if (!/^\d{2}\/\d{2}$/.test(card.expiry)) er.cardExpiry = "MM/YY";
       if (card.cvv.length !== 3) er.cardCvv = "3-digit CVV";
     }
-    if (payment === "upi") {
-      if (!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(upiId.trim()))
-        er.upiId = "Enter a valid UPI ID (e.g. name@okhdfcbank)";
-    }
     setErrors(er);
     return Object.keys(er).length === 0;
+  };
+
+  const buildOrder = (ref?: string): Order => ({
+    id: "AFP" + Date.now().toString(36).toUpperCase().slice(-8),
+    customerName: form.name.trim(),
+    email: form.email.trim(),
+    phone: form.phone.trim(),
+    address: form.address.trim(),
+    city: form.city.trim(),
+    pincode: form.pincode.trim(),
+    items: cart.map((c) => ({ ...c })),
+    subtotal: cartSubtotal,
+    discount: discountAmount,
+    discountCode: appliedCoupon?.code,
+    shipping,
+    total,
+    paymentMethod: payment,
+    paymentStatus: payment === "cod" ? "COD" : "Paid",
+    upiTransactionRef: ref,
+    status: "Pending",
+    createdAt: new Date().toISOString(),
+  });
+
+  const finalizeOrder = (order: Order) => {
+    placeOrder(order);
+    clearCart();
+    setPlacedOrder(order);
+    setStep("success");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handlePay = () => {
@@ -149,35 +175,22 @@ export default function CheckoutPage() {
       toast.error("Please fix the highlighted fields");
       return;
     }
-    setStep("processing");
 
-    const order: Order = {
-      id: "AFP" + Date.now().toString(36).toUpperCase().slice(-8),
-      customerName: form.name.trim(),
-      email: form.email.trim(),
-      phone: form.phone.trim(),
-      address: form.address.trim(),
-      city: form.city.trim(),
-      pincode: form.pincode.trim(),
-      items: cart.map((c) => ({ ...c })),
-      subtotal: cartSubtotal,
-      discount: discountAmount,
-      discountCode: appliedCoupon?.code,
-      shipping,
-      total,
-      paymentMethod: payment,
-      paymentStatus: payment === "cod" ? "COD" : "Paid",
-      status: "Pending",
-      createdAt: new Date().toISOString(),
-    };
-
-    window.setTimeout(() => {
-      placeOrder(order);
-      clearCart();
-      setPlacedOrder(order);
-      setStep("success");
+    // UPI goes through the gateway panel (QR scanner + app deep links)
+    if (payment === "upi") {
+      setUpiRef("AFP" + Date.now().toString(36).toUpperCase().slice(-8));
+      setStep("upi");
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 1800);
+      return;
+    }
+
+    setStep("processing");
+    window.setTimeout(() => finalizeOrder(buildOrder()), 1800);
+  };
+
+  const handleUpiPaid = () => {
+    setStep("processing");
+    window.setTimeout(() => finalizeOrder(buildOrder(upiRef)), 1200);
   };
 
   /* ---------- SUCCESS ---------- */
@@ -218,6 +231,12 @@ export default function CheckoutPage() {
                 · {placedOrder.paymentStatus}
               </span>
             </div>
+            {placedOrder.upiTransactionRef && (
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">UPI Transaction Ref</span>
+                <span className="font-semibold">{placedOrder.upiTransactionRef}</span>
+              </div>
+            )}
             <div className="flex justify-between">
               <span className="text-muted-foreground">Deliver to</span>
               <span className="text-right font-semibold">
@@ -251,6 +270,36 @@ export default function CheckoutPage() {
               <Link href="/">Back to Home</Link>
             </Button>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- UPI GATEWAY ---------- */
+  if (step === "upi") {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+        <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">
+          UPI Payment Gateway
+        </p>
+        <h1 className="mt-2 font-serif text-4xl font-bold text-aqua-dark">Complete your payment</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Scan the QR code with any UPI app, or open your UPI app directly — the amount is already
+          filled in, just enter your PIN.
+        </p>
+
+        <div className="mt-8">
+          <UpiPaymentPanel
+            amount={total}
+            payeeVpa={settings.upiId}
+            payeeName={settings.storeName}
+            transactionRef={upiRef}
+            onPaid={handleUpiPaid}
+            onCancel={() => {
+              setStep("details");
+              toast.info("UPI payment cancelled — your bag is unchanged.");
+            }}
+          />
         </div>
       </div>
     );
@@ -510,24 +559,22 @@ export default function CheckoutPage() {
 
                     {selected && opt.id === "upi" && (
                       <div className="border-t border-border/70 p-4">
-                        <Label htmlFor="upiId">Your UPI ID</Label>
-                        <Input
-                          id="upiId"
-                          value={upiId}
-                          onChange={(e) => {
-                            setUpiId(e.target.value);
-                            setErrors((er) => ({ ...er, upiId: "" }));
-                          }}
-                          placeholder="yourname@okhdfcbank"
-                          className="mt-1.5 rounded-xl bg-card"
-                        />
-                        {errors.upiId && (
-                          <p className="mt-1 text-xs text-destructive">{errors.upiId}</p>
-                        )}
-                        <p className="mt-2 text-xs text-muted-foreground">
-                          A collect request will be sent to this UPI ID. Pay via GPay, PhonePe,
-                          Paytm or any UPI app.
+                        <p className="text-sm text-muted-foreground">
+                          Pay <span className="font-bold text-aqua-dark">{formatINR(total)}</span>{" "}
+                          instantly — scan the QR code with any UPI app, or tap to open GPay /
+                          PhonePe / Paytm directly with the amount pre-filled. You&apos;ll only
+                          need to enter your UPI PIN.
                         </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {["GPay", "PhonePe", "Paytm", "BHIM"].map((app) => (
+                            <span
+                              key={app}
+                              className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-aqua-dark"
+                            >
+                              {app}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     )}
 
@@ -652,6 +699,11 @@ export default function CheckoutPage() {
               <>
                 <Banknote className="h-5 w-5" />
                 Place Order · Pay {formatINR(total)} on Delivery
+              </>
+            ) : payment === "upi" ? (
+              <>
+                <Smartphone className="h-5 w-5" />
+                Pay {formatINR(total)} with UPI
               </>
             ) : (
               <>

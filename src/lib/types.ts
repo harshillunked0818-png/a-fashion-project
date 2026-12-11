@@ -62,6 +62,8 @@ export interface Order {
   total: number;
   paymentMethod: PaymentMethod;
   paymentStatus: "Paid" | "Pending" | "COD";
+  /** UPI transaction reference (merchant ref) when paid via UPI gateway */
+  upiTransactionRef?: string;
   status: OrderStatus;
   createdAt: string;
 }

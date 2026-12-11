@@ -147,6 +147,11 @@ export default function AdminOrdersPage() {
                         <PayIcon className="h-3.5 w-3.5 text-coral" />
                         {paymentLabel(order.paymentMethod).label} · {order.paymentStatus}
                       </p>
+                      {order.upiTransactionRef && (
+                        <p className="mt-0.5 text-[11px] text-muted-foreground">
+                          UPI Ref: {order.upiTransactionRef}
+                        </p>
+                      )}
                     </div>
                   </div>
 
