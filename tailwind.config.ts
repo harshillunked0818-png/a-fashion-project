@@ -9,7 +9,25 @@ export default {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			serif: ['var(--font-serif)', 'Georgia', 'serif'],
+  			sans: ['var(--font-sans)', 'system-ui', 'sans-serif']
+  		},
   		colors: {
+  			gold: {
+  				DEFAULT: '#C19A3D',
+  				light: '#E8D5A3',
+  				dark: '#9A7B2D'
+  			},
+  			burgundy: {
+  				DEFAULT: '#8E2A3C',
+  				dark: '#5E1B28',
+  				light: '#B84A5E'
+  			},
+  			ivory: {
+  				DEFAULT: '#FAF6EF',
+  				dark: '#F1E8D8'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
