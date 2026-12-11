@@ -79,9 +79,9 @@ export function Header({ onCartOpen }: { onCartOpen: () => void }) {
                   <Link
                     href={currentOwner ? "/admin" : "/admin/signin"}
                     onClick={() => setMobileOpen(false)}
-                    className="mt-4 rounded-xl bg-coral px-3 py-2.5 text-center text-sm font-semibold text-white"
+                    className="mt-6 px-3 text-[11px] font-medium text-foreground/40 transition-colors hover:text-foreground/70"
                   >
-                    {currentOwner ? "Owner Dashboard" : "Owner Sign In"}
+                    {currentOwner ? "Owner Dashboard" : "Owner access"}
                   </Link>
                 </div>
               </SheetContent>
@@ -169,23 +169,21 @@ export function Header({ onCartOpen }: { onCartOpen: () => void }) {
                 </span>
               )}
             </Button>
-            <Button
-              asChild
-              className="ml-1 hidden rounded-full bg-aqua px-4 text-coral shadow-md shadow-black/25 hover:bg-aqua-dark md:inline-flex"
-            >
-              <Link href={currentOwner ? "/admin" : "/admin/signin"}>
-                {currentOwner ? (
+            {currentOwner && (
+              <Button
+                asChild
+                className="ml-1 hidden rounded-full bg-coral px-4 text-white shadow-md shadow-black/20 hover:bg-coral-dark md:inline-flex"
+              >
+                <Link href="/admin">
                   <span className="flex items-center gap-2">
                     <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white font-serif text-[11px] font-bold text-coral-dark">
                       {currentOwner.name.charAt(0).toUpperCase()}
                     </span>
                     Owner
                   </span>
-                ) : (
-                  "Owner"
-                )}
-              </Link>
-            </Button>
+                </Link>
+              </Button>
+            )}
           </div>
         </div>
       </div>

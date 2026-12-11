@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { CreditCard, Instagram, Mail, MapPin, Phone, ShieldCheck, Truck, Wallet } from "lucide-react";
+import { CreditCard, Instagram, Lock, Mail, MapPin, Phone, ShieldCheck, Truck, Wallet } from "lucide-react";
 import { useStore } from "@/lib/store-context";
+import { useAuth } from "@/lib/auth-context";
 
 export function Footer() {
   const { settings } = useStore();
+  const { currentOwner } = useAuth();
 
   return (
     <footer className="bg-aqua text-white">
@@ -26,6 +28,13 @@ export function Footer() {
               <Instagram className="h-4 w-4 text-coral-light" />
               <span>@afashionproject</span>
             </div>
+            <Link
+              href={currentOwner ? "/admin" : "/admin/signin"}
+              className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-white/50 transition-colors hover:text-white/85"
+            >
+              <Lock className="h-3 w-3" />
+              {currentOwner ? "Owner Dashboard" : "Owner access"}
+            </Link>
           </div>
 
           <div>
