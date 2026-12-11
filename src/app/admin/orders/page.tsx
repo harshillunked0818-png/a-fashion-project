@@ -20,10 +20,10 @@ import { toast } from "sonner";
 const STATUSES: OrderStatus[] = ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"];
 
 const STATUS_STYLES: Record<OrderStatus, string> = {
-  Pending: "bg-gold/20 text-gold-dark ring-gold/40",
-  Confirmed: "bg-sky-700/10 text-sky-800 ring-sky-700/20",
-  Shipped: "bg-burgundy/10 text-burgundy ring-burgundy/25",
-  Delivered: "bg-emerald-700/10 text-emerald-800 ring-emerald-700/25",
+  Pending: "bg-mint/20 text-mint ring-mint/40",
+  Confirmed: "bg-mint/15 text-mint ring-mint/30",
+  Shipped: "bg-burgundy-light/10 text-mint ring-mint/25",
+  Delivered: "bg-mint/20 text-mint-light ring-mint/40",
   Cancelled: "bg-destructive/10 text-destructive ring-destructive/25",
 };
 
@@ -56,8 +56,8 @@ export default function AdminOrdersPage() {
 
   return (
     <div>
-      <p className="text-xs font-bold tracking-[0.26em] text-gold-dark uppercase">Owner Control</p>
-      <h1 className="mt-1.5 font-serif text-4xl font-bold text-burgundy-dark">Orders</h1>
+      <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">Owner Control</p>
+      <h1 className="mt-1.5 font-serif text-4xl font-bold text-mint">Orders</h1>
       <p className="mt-1 text-muted-foreground">
         {orders.length} order(s) · {formatINR(revenue)} collected (excluding cancelled)
       </p>
@@ -72,15 +72,15 @@ export default function AdminOrdersPage() {
             className={cn(
               "rounded-full px-4 py-2 text-sm font-semibold transition-all",
               filter === s
-                ? "bg-burgundy text-ivory shadow-md shadow-burgundy/25"
-                : "bg-card text-foreground/70 ring-1 ring-border hover:text-burgundy"
+                ? "bg-burgundy-light text-mint shadow-md shadow-black/25"
+                : "bg-card text-foreground/70 ring-1 ring-border hover:text-mint"
             )}
           >
             {s}
             <span
               className={cn(
                 "ml-1.5 rounded-full px-1.5 text-[11px] font-bold",
-                filter === s ? "bg-ivory/25" : "bg-secondary"
+                filter === s ? "bg-burgundy-light/25" : "bg-secondary"
               )}
             >
               {counts[s] ?? 0}
@@ -97,8 +97,8 @@ export default function AdminOrdersPage() {
         </div>
       ) : filtered.length === 0 ? (
         <div className="mt-8 rounded-3xl bg-card px-6 py-16 text-center ring-1 ring-border/70">
-          <Package className="mx-auto h-10 w-10 text-burgundy/50" />
-          <p className="mt-3 font-serif text-2xl font-semibold text-burgundy-dark">
+          <Package className="mx-auto h-10 w-10 text-mint/50" />
+          <p className="mt-3 font-serif text-2xl font-semibold text-mint">
             No orders here yet
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -117,7 +117,7 @@ export default function AdminOrdersPage() {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="flex flex-wrap items-center gap-2">
-                        <span className="font-serif text-lg font-bold text-burgundy-dark">
+                        <span className="font-serif text-lg font-bold text-mint">
                           {order.customerName}
                         </span>
                         <Badge
@@ -140,11 +140,11 @@ export default function AdminOrdersPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="font-serif text-2xl font-bold text-burgundy">
+                      <p className="font-serif text-2xl font-bold text-mint">
                         {formatINR(order.total)}
                       </p>
                       <p className="mt-1 flex items-center justify-end gap-1.5 text-xs font-medium text-muted-foreground">
-                        <PayIcon className="h-3.5 w-3.5 text-burgundy" />
+                        <PayIcon className="h-3.5 w-3.5 text-mint" />
                         {paymentLabel(order.paymentMethod).label} · {order.paymentStatus}
                       </p>
                     </div>
@@ -186,7 +186,7 @@ export default function AdminOrdersPage() {
                           toast.success(`Order ${order.id} marked as ${v}`);
                         }}
                       >
-                        <SelectTrigger className="w-40 rounded-full bg-ivory">
+                        <SelectTrigger className="w-40 rounded-full bg-burgundy-light">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>

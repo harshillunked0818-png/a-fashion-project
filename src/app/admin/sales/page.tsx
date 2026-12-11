@@ -153,15 +153,15 @@ export default function AdminSalesPage() {
 
   return (
     <div>
-      <p className="text-xs font-bold tracking-[0.26em] text-gold-dark uppercase">Owner Control</p>
-      <h1 className="mt-1.5 font-serif text-4xl font-bold text-burgundy-dark">Sales Tracker</h1>
+      <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">Owner Control</p>
+      <h1 className="mt-1.5 font-serif text-4xl font-bold text-mint">Sales Tracker</h1>
       <p className="mt-1 text-muted-foreground">
         Revenue, orders and units — by day, week, month and year.
       </p>
 
       {/* Range selector */}
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <CalendarDays className="h-4.5 w-4.5 text-burgundy" />
+        <CalendarDays className="h-4.5 w-4.5 text-mint" />
         {RANGES.map((r) => (
           <button
             key={r.id}
@@ -170,8 +170,8 @@ export default function AdminSalesPage() {
             className={cn(
               "rounded-full px-5 py-2.5 text-sm font-semibold transition-all",
               range === r.id
-                ? "bg-burgundy text-ivory shadow-md shadow-burgundy/25"
-                : "bg-card text-foreground/70 ring-1 ring-border hover:text-burgundy"
+                ? "bg-burgundy-light text-mint shadow-md shadow-black/25"
+                : "bg-card text-foreground/70 ring-1 ring-border hover:text-mint"
             )}
           >
             {r.label}
@@ -186,18 +186,18 @@ export default function AdminSalesPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Revenue · {label}
             </CardTitle>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-burgundy/10">
-              <IndianRupee className="h-4.5 w-4.5 text-burgundy" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-burgundy-light/10">
+              <IndianRupee className="h-4.5 w-4.5 text-mint" />
             </span>
           </CardHeader>
           <CardContent>
-            <p className="font-serif text-3xl font-bold text-burgundy-dark">
+            <p className="font-serif text-3xl font-bold text-mint">
               {formatINR(current.revenue)}
             </p>
             <p
               className={cn(
                 "mt-1 flex items-center gap-1 text-xs font-bold",
-                revTrend >= 0 ? "text-emerald-700" : "text-destructive"
+                revTrend >= 0 ? "text-mint" : "text-destructive"
               )}
             >
               {revTrend >= 0 ? (
@@ -213,18 +213,18 @@ export default function AdminSalesPage() {
         <Card className="rounded-3xl border-border/70 bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Orders</CardTitle>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-burgundy/10">
-              <ShoppingBag className="h-4.5 w-4.5 text-burgundy" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-burgundy-light/10">
+              <ShoppingBag className="h-4.5 w-4.5 text-mint" />
             </span>
           </CardHeader>
           <CardContent>
-            <p className="font-serif text-3xl font-bold text-burgundy-dark">
+            <p className="font-serif text-3xl font-bold text-mint">
               {current.orders.toLocaleString("en-IN")}
             </p>
             <p
               className={cn(
                 "mt-1 flex items-center gap-1 text-xs font-bold",
-                ordTrend >= 0 ? "text-emerald-700" : "text-destructive"
+                ordTrend >= 0 ? "text-mint" : "text-destructive"
               )}
             >
               {ordTrend >= 0 ? (
@@ -242,12 +242,12 @@ export default function AdminSalesPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Avg. Order Value
             </CardTitle>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-burgundy/10">
-              <TrendingUp className="h-4.5 w-4.5 text-burgundy" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-burgundy-light/10">
+              <TrendingUp className="h-4.5 w-4.5 text-mint" />
             </span>
           </CardHeader>
           <CardContent>
-            <p className="font-serif text-3xl font-bold text-burgundy-dark">
+            <p className="font-serif text-3xl font-bold text-mint">
               {formatINR(avgOrder)}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -260,7 +260,7 @@ export default function AdminSalesPage() {
       {/* Revenue chart */}
       <Card className="mt-6 rounded-3xl border-border/70 bg-card shadow-sm">
         <CardHeader>
-          <CardTitle className="font-serif text-xl text-burgundy-dark">
+          <CardTitle className="font-serif text-xl text-mint">
             Revenue Trend — {RANGES.find((r) => r.id === range)?.label}
           </CardTitle>
         </CardHeader>
@@ -270,21 +270,21 @@ export default function AdminSalesPage() {
               <AreaChart data={chartData} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
                 <defs>
                   <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#8E2A3C" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#8E2A3C" stopOpacity={0.02} />
+                    <stop offset="0%" stopColor="#A8C3B2" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="#A8C3B2" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E7DCC8" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#6E3542" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 11, fill: "#7A6A5E" }}
-                  axisLine={{ stroke: "#E7DCC8" }}
+                  tick={{ fontSize: 11, fill: "#A8C3B2" }}
+                  axisLine={{ stroke: "#6E3542" }}
                   tickLine={false}
                   interval="preserveStartEnd"
                 />
                 <YAxis
                   tickFormatter={fmtAxis}
-                  tick={{ fontSize: 11, fill: "#7A6A5E" }}
+                  tick={{ fontSize: 11, fill: "#A8C3B2" }}
                   axisLine={false}
                   tickLine={false}
                   width={64}
@@ -293,15 +293,15 @@ export default function AdminSalesPage() {
                   formatter={(value: number) => [formatINR(value), "Revenue"]}
                   contentStyle={{
                     borderRadius: 16,
-                    border: "1px solid #E7DCC8",
-                    background: "#FAF6EF",
+                    border: "1px solid #6E3542",
+                    background: "#5E2432",
                     fontSize: 13,
                   }}
                 />
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#8E2A3C"
+                  stroke="#A8C3B2"
                   strokeWidth={2.5}
                   fill="url(#revFill)"
                 />
@@ -314,7 +314,7 @@ export default function AdminSalesPage() {
       {/* Orders bar chart */}
       <Card className="mt-6 rounded-3xl border-border/70 bg-card shadow-sm">
         <CardHeader>
-          <CardTitle className="font-serif text-xl text-burgundy-dark">
+          <CardTitle className="font-serif text-xl text-mint">
             Orders — {RANGES.find((r) => r.id === range)?.label}
           </CardTitle>
         </CardHeader>
@@ -322,16 +322,16 @@ export default function AdminSalesPage() {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E7DCC8" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#6E3542" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 11, fill: "#7A6A5E" }}
-                  axisLine={{ stroke: "#E7DCC8" }}
+                  tick={{ fontSize: 11, fill: "#A8C3B2" }}
+                  axisLine={{ stroke: "#6E3542" }}
                   tickLine={false}
                   interval="preserveStartEnd"
                 />
                 <YAxis
-                  tick={{ fontSize: 11, fill: "#7A6A5E" }}
+                  tick={{ fontSize: 11, fill: "#A8C3B2" }}
                   axisLine={false}
                   tickLine={false}
                   width={40}
@@ -340,12 +340,12 @@ export default function AdminSalesPage() {
                   formatter={(value: number) => [value, "Orders"]}
                   contentStyle={{
                     borderRadius: 16,
-                    border: "1px solid #E7DCC8",
-                    background: "#FAF6EF",
+                    border: "1px solid #6E3542",
+                    background: "#5E2432",
                     fontSize: 13,
                   }}
                 />
-                <Bar dataKey="orders" fill="#C19A3D" radius={[8, 8, 0, 0]} maxBarSize={44} />
+                <Bar dataKey="orders" fill="#B84A5E" radius={[8, 8, 0, 0]} maxBarSize={44} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -355,7 +355,7 @@ export default function AdminSalesPage() {
       {/* Daily breakdown table */}
       <Card className="mt-6 rounded-3xl border-border/70 bg-card shadow-sm">
         <CardHeader>
-          <CardTitle className="font-serif text-xl text-burgundy-dark">
+          <CardTitle className="font-serif text-xl text-mint">
             Last 10 Days Breakdown
           </CardTitle>
         </CardHeader>
@@ -383,7 +383,7 @@ export default function AdminSalesPage() {
                           month: "short",
                         })}
                       </TableCell>
-                      <TableCell className="text-right font-bold text-burgundy">
+                      <TableCell className="text-right font-bold text-mint">
                         {formatINR(r.revenue)}
                       </TableCell>
                       <TableCell className="text-right">{r.orders}</TableCell>

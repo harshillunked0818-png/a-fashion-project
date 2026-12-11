@@ -27,17 +27,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <div className="min-h-screen bg-ivory">
+    <div className="min-h-screen bg-burgundy-light">
       <div className="flex">
         {/* Sidebar */}
-        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-burgundy-dark text-ivory lg:flex">
+        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-burgundy-light text-mint lg:flex">
           <div className="flex items-center gap-2.5 px-6 py-6">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold font-serif text-lg font-bold text-burgundy-dark">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mint font-serif text-lg font-bold text-burgundy-dark">
               A
             </span>
             <span className="leading-tight">
               <span className="block font-serif text-base font-bold">A Fashion Project</span>
-              <span className="text-[10px] font-semibold tracking-[0.24em] text-gold-light uppercase">
+              <span className="text-[10px] font-semibold tracking-[0.24em] text-mint-light uppercase">
                 Owner Control
               </span>
             </span>
@@ -57,8 +57,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   className={cn(
                     "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-gold text-burgundy-dark shadow-md"
-                      : "text-ivory/80 hover:bg-ivory/10 hover:text-ivory"
+                      ? "bg-mint text-burgundy-dark shadow-md"
+                      : "text-mint/80 hover:bg-burgundy/10 hover:text-mint"
                   )}
                 >
                   <Icon className="h-4.5 w-4.5" />
@@ -71,14 +71,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <div className="space-y-1 px-3 pb-6">
             <Link
               href="/"
-              className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ivory/80 transition-colors hover:bg-ivory/10 hover:text-ivory"
+              className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-mint/80 transition-colors hover:bg-burgundy/10 hover:text-mint"
             >
               <Store className="h-4.5 w-4.5" />
               View Storefront
             </Link>
             <Link
               href="/"
-              className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ivory/80 transition-colors hover:bg-ivory/10 hover:text-ivory"
+              className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-mint/80 transition-colors hover:bg-burgundy/10 hover:text-mint"
             >
               <LogOut className="h-4.5 w-4.5" />
               Exit Dashboard
@@ -89,17 +89,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {/* Main */}
         <div className="min-w-0 flex-1">
           {/* Mobile top bar */}
-          <div className="sticky top-0 z-30 border-b border-border bg-burgundy-dark text-ivory lg:hidden">
+          <div className="sticky top-0 z-30 border-b border-border bg-burgundy-light text-mint lg:hidden">
             <div className="flex items-center justify-between px-4 py-3">
               <span className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold font-serif text-sm font-bold text-burgundy-dark">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-mint font-serif text-sm font-bold text-burgundy-dark">
                   A
                 </span>
                 <span className="font-serif font-bold">Owner Control</span>
               </span>
               <Link
                 href="/"
-                className="flex items-center gap-1.5 rounded-full bg-ivory/10 px-3 py-1.5 text-xs font-semibold"
+                className="flex items-center gap-1.5 rounded-full bg-burgundy-light/10 px-3 py-1.5 text-xs font-semibold"
               >
                 <Store className="h-3.5 w-3.5" /> Store
               </Link>
@@ -118,8 +118,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                     className={cn(
                       "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap",
                       active
-                        ? "bg-gold text-burgundy-dark"
-                        : "bg-ivory/10 text-ivory/85"
+                        ? "bg-mint text-burgundy-dark"
+                        : "bg-burgundy-light/10 text-mint/85"
                     )}
                   >
                     <Icon className="h-3.5 w-3.5" />

@@ -14,15 +14,15 @@ export default {
   			sans: ['var(--font-sans)', 'system-ui', 'sans-serif']
   		},
   		colors: {
-  			gold: {
-  				DEFAULT: '#C19A3D',
-  				light: '#E8D5A3',
-  				dark: '#9A7B2D'
+  			mint: {
+  				DEFAULT: '#A8C3B2',
+  				light: '#D9EBDF',
+  				dark: '#7FA08C'
   			},
   			burgundy: {
-  				DEFAULT: '#8E2A3C',
-  				dark: '#5E1B28',
-  				light: '#B84A5E'
+  				DEFAULT: '#7A2233',
+  				dark: '#4A1420',
+  				light: '#9E3549'
   			},
   			ivory: {
   				DEFAULT: '#FAF6EF',

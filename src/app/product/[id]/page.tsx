@@ -68,11 +68,11 @@ export default function ProductPage() {
   if (!product) {
     return (
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 px-4 py-24 text-center">
-        <p className="font-serif text-3xl font-bold text-burgundy-dark">Piece not found</p>
+        <p className="font-serif text-3xl font-bold text-mint">Piece not found</p>
         <p className="text-muted-foreground">
           This piece may have sold out or moved. Explore the full collection instead.
         </p>
-        <Button asChild className="rounded-full bg-burgundy text-ivory hover:bg-burgundy-dark">
+        <Button asChild className="rounded-full bg-burgundy-light text-mint hover:bg-burgundy">
           <Link href="/shop">Back to Shop</Link>
         </Button>
       </div>
@@ -114,7 +114,7 @@ export default function ProductPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <Link
         href="/shop"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-mint hover:underline"
       >
         <ArrowLeft className="h-4 w-4" /> Back to shop
       </Link>
@@ -133,24 +133,24 @@ export default function ProductPage() {
             </div>
             <div className="absolute top-4 left-4 flex flex-col gap-1.5">
               {product.isNew && (
-                <Badge className="rounded-full bg-gold px-3 py-1 text-[11px] font-bold tracking-wide text-burgundy-dark uppercase shadow">
+                <Badge className="rounded-full bg-mint px-3 py-1 text-[11px] font-bold tracking-wide text-burgundy-dark uppercase shadow">
                   New In
                 </Badge>
               )}
               {product.bestseller && (
-                <Badge className="rounded-full bg-burgundy px-3 py-1 text-[11px] font-bold tracking-wide text-ivory uppercase shadow">
+                <Badge className="rounded-full bg-burgundy-light px-3 py-1 text-[11px] font-bold tracking-wide text-mint uppercase shadow">
                   Bestseller
                 </Badge>
               )}
               {off && (
-                <Badge className="rounded-full bg-ivory px-3 py-1 text-[11px] font-bold tracking-wide text-burgundy uppercase shadow">
+                <Badge className="rounded-full bg-burgundy-light px-3 py-1 text-[11px] font-bold tracking-wide text-mint uppercase shadow">
                   Save {off}%
                 </Badge>
               )}
             </div>
             {soldOut && (
-              <div className="absolute inset-0 flex items-center justify-center bg-ivory/60 backdrop-blur-[2px]">
-                <span className="rounded-full bg-burgundy-dark px-5 py-2 text-sm font-bold tracking-[0.2em] text-ivory uppercase">
+              <div className="absolute inset-0 flex items-center justify-center bg-burgundy-light/60 backdrop-blur-[2px]">
+                <span className="rounded-full bg-burgundy-light px-5 py-2 text-sm font-bold tracking-[0.2em] text-mint uppercase">
                   Sold Out
                 </span>
               </div>
@@ -167,7 +167,7 @@ export default function ProductPage() {
                   className={cn(
                     "h-20 w-16 overflow-hidden rounded-2xl ring-2 transition-all",
                     imageIdx === i
-                      ? "ring-burgundy"
+                      ? "ring-mint"
                       : "opacity-70 ring-transparent hover:opacity-100"
                   )}
                   aria-label={`View image ${i + 1}`}
@@ -182,13 +182,13 @@ export default function ProductPage() {
 
         {/* Details */}
         <div>
-          <p className="text-xs font-bold tracking-[0.26em] text-gold-dark uppercase">
+          <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">
             {product.category} · A Fashion Project
           </p>
-          <h1 className="mt-2 font-serif text-4xl leading-tight font-bold text-burgundy-dark sm:text-5xl">
+          <h1 className="mt-2 font-serif text-4xl leading-tight font-bold text-mint sm:text-5xl">
             {product.name}
           </h1>
-          <p className="mt-2 font-serif text-xl text-burgundy italic">“{product.tagline}”</p>
+          <p className="mt-2 font-serif text-xl text-mint italic">“{product.tagline}”</p>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <span className="flex items-center gap-1.5">
@@ -198,7 +198,7 @@ export default function ProductPage() {
                   className={cn(
                     "h-4 w-4",
                     i < Math.round(product.rating)
-                      ? "fill-gold text-gold"
+                      ? "fill-mint text-mint"
                       : "text-muted-foreground/40"
                   )}
                 />
@@ -214,8 +214,8 @@ export default function ProductPage() {
                 soldOut
                   ? "bg-destructive/10 text-destructive"
                   : product.stock <= 5
-                    ? "bg-burgundy/10 text-burgundy"
-                    : "bg-emerald-700/10 text-emerald-800"
+                    ? "bg-burgundy-light/10 text-mint"
+                    : "bg-mint/15 text-mint-light"
               )}
             >
               {soldOut
@@ -227,14 +227,14 @@ export default function ProductPage() {
           </div>
 
           <div className="mt-5 flex items-baseline gap-3">
-            <span className="text-4xl font-bold text-burgundy">{formatINR(product.price)}</span>
+            <span className="text-4xl font-bold text-mint">{formatINR(product.price)}</span>
             {product.compareAtPrice && (
               <>
                 <span className="text-xl text-muted-foreground line-through">
                   {formatINR(product.compareAtPrice)}
                 </span>
                 {off && (
-                  <span className="rounded-full bg-gold/20 px-2.5 py-1 text-sm font-bold text-gold-dark">
+                  <span className="rounded-full bg-mint/20 px-2.5 py-1 text-sm font-bold text-mint">
                     {off}% OFF
                   </span>
                 )}
@@ -264,15 +264,15 @@ export default function ProductPage() {
                   aria-label={`Colour ${c}`}
                   onClick={() => setColor(c)}
                   className={cn(
-                    "flex h-10 w-10 items-center justify-center rounded-full ring-2 ring-offset-2 ring-offset-ivory transition-all",
+                    "flex h-10 w-10 items-center justify-center rounded-full ring-2 ring-offset-2 ring-offset-background transition-all",
                     (color ?? product.colors[0]) === c
-                      ? "ring-burgundy"
-                      : "ring-border hover:ring-burgundy/50"
+                      ? "ring-mint"
+                      : "ring-border hover:ring-mint/50"
                   )}
                   style={{ backgroundColor: colorHex(c) }}
                 >
                   {(color ?? product.colors[0]) === c && (
-                    <Check className="h-4 w-4 text-white drop-shadow" />
+                    <Check className="h-4 w-4 text-burgundy-dark drop-shadow" />
                   )}
                 </button>
               ))}
@@ -289,7 +289,7 @@ export default function ProductPage() {
               <button
                 type="button"
                 onClick={() => toast.info("True to size — order your usual size.")}
-                className="text-xs font-medium text-burgundy hover:underline"
+                className="text-xs font-medium text-mint hover:underline"
               >
                 Size guide
               </button>
@@ -306,8 +306,8 @@ export default function ProductPage() {
                   className={cn(
                     "min-w-12 rounded-full px-4 py-2.5 text-sm font-semibold ring-1 transition-all",
                     size === s
-                      ? "bg-burgundy text-ivory shadow-md shadow-burgundy/25 ring-burgundy"
-                      : "bg-card text-foreground ring-border hover:ring-burgundy/60",
+                      ? "bg-burgundy-light text-mint shadow-md shadow-black/25 ring-mint"
+                      : "bg-card text-foreground ring-border hover:ring-mint/60",
                     sizeError && size !== s && "ring-destructive/60"
                   )}
                 >
@@ -347,7 +347,7 @@ export default function ProductPage() {
             <Button
               onClick={() => handleAdd(false)}
               disabled={soldOut}
-              className="flex-1 rounded-full bg-burgundy py-6 text-base font-semibold text-ivory shadow-lg shadow-burgundy/25 hover:bg-burgundy-dark disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none sm:flex-none sm:px-8"
+              className="flex-1 rounded-full bg-burgundy-light py-6 text-base font-semibold text-mint shadow-lg shadow-black/25 hover:bg-burgundy disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none sm:flex-none sm:px-8"
             >
               <ShoppingBag className="h-4 w-4" />
               Add to Bag
@@ -356,9 +356,9 @@ export default function ProductPage() {
               onClick={() => handleAdd(true)}
               disabled={soldOut}
               variant="outline"
-              className="flex-1 rounded-full border-gold-dark/50 py-6 text-base font-semibold text-burgundy-dark hover:bg-gold/15 sm:flex-none sm:px-8"
+              className="flex-1 rounded-full border-mint-dark/50 py-6 text-base font-semibold text-mint hover:bg-mint/15 sm:flex-none sm:px-8"
             >
-              <Zap className="h-4 w-4 text-gold-dark" />
+              <Zap className="h-4 w-4 text-mint" />
               Buy Now
             </Button>
             <button
@@ -373,8 +373,8 @@ export default function ProductPage() {
               className={cn(
                 "flex h-12 w-12 items-center justify-center rounded-full ring-1 transition-all hover:scale-105",
                 wished
-                  ? "bg-burgundy text-ivory ring-burgundy"
-                  : "bg-card text-burgundy ring-border hover:ring-burgundy/50"
+                  ? "bg-burgundy-light text-mint ring-mint"
+                  : "bg-card text-mint ring-border hover:ring-mint/50"
               )}
             >
               <Heart className={cn("h-5 w-5", wished && "fill-current")} />
@@ -385,7 +385,7 @@ export default function ProductPage() {
 
           <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
             <div className="flex items-start gap-2.5 rounded-2xl bg-card p-3.5 ring-1 ring-border/70">
-              <Truck className="mt-0.5 h-4.5 w-4.5 shrink-0 text-burgundy" />
+              <Truck className="mt-0.5 h-4.5 w-4.5 shrink-0 text-mint" />
               <span>
                 <span className="font-semibold">Free shipping</span>
                 <br />
@@ -393,7 +393,7 @@ export default function ProductPage() {
               </span>
             </div>
             <div className="flex items-start gap-2.5 rounded-2xl bg-card p-3.5 ring-1 ring-border/70">
-              <RotateCcw className="mt-0.5 h-4.5 w-4.5 shrink-0 text-burgundy" />
+              <RotateCcw className="mt-0.5 h-4.5 w-4.5 shrink-0 text-mint" />
               <span>
                 <span className="font-semibold">7-day returns</span>
                 <br />
@@ -401,7 +401,7 @@ export default function ProductPage() {
               </span>
             </div>
             <div className="flex items-start gap-2.5 rounded-2xl bg-card p-3.5 ring-1 ring-border/70">
-              <ShieldCheck className="mt-0.5 h-4.5 w-4.5 shrink-0 text-burgundy" />
+              <ShieldCheck className="mt-0.5 h-4.5 w-4.5 shrink-0 text-mint" />
               <span>
                 <span className="font-semibold">Secure payment</span>
                 <br />
@@ -414,13 +414,13 @@ export default function ProductPage() {
             <div className="mt-6 space-y-2 rounded-2xl bg-secondary/70 p-5 text-sm">
               {product.fabric && (
                 <p>
-                  <span className="font-semibold text-burgundy-dark">Fabric: </span>
+                  <span className="font-semibold text-mint">Fabric: </span>
                   {product.fabric}
                 </p>
               )}
               {product.care && (
                 <p>
-                  <span className="font-semibold text-burgundy-dark">Care: </span>
+                  <span className="font-semibold text-mint">Care: </span>
                   {product.care}
                 </p>
               )}
@@ -428,9 +428,9 @@ export default function ProductPage() {
           )}
 
           <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-            <CreditCard className="h-4 w-4 text-gold-dark" /> All major cards accepted
+            <CreditCard className="h-4 w-4 text-mint" /> All major cards accepted
             <span className="text-border">|</span>
-            <Wallet className="h-4 w-4 text-gold-dark" /> UPI &amp; Cash on Delivery available
+            <Wallet className="h-4 w-4 text-mint" /> UPI &amp; Cash on Delivery available
           </div>
         </div>
       </div>
@@ -438,10 +438,10 @@ export default function ProductPage() {
       {/* Related */}
       {related.length > 0 && (
         <section className="mt-20">
-          <p className="text-xs font-bold tracking-[0.26em] text-gold-dark uppercase">
+          <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">
             Complete the look
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-bold text-burgundy-dark sm:text-4xl">
+          <h2 className="mt-2 font-serif text-3xl font-bold text-mint sm:text-4xl">
             You may also love
           </h2>
           <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
