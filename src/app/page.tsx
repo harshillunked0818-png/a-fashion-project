@@ -117,14 +117,16 @@ export default function HomePage() {
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-aqua-dark/80 via-aqua-dark/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-aqua-dark/85 via-aqua-dark/35 to-transparent" />
               <div className="absolute right-0 bottom-0 left-0 p-6">
-                <p className="text-[11px] font-bold tracking-[0.24em] text-coral-dark uppercase">
+                <p className="text-[11px] font-bold tracking-[0.24em] text-coral-light uppercase">
                   Explore
                 </p>
-                <h3 className="mt-1 font-serif text-3xl font-bold text-aqua-dark">{tile.title}</h3>
-                <p className="mt-1 text-sm text-coral/80">{tile.subtitle}</p>
-                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-coral-dark transition-transform group-hover:translate-x-1">
+                <h3 className="mt-1 font-serif text-3xl font-bold text-white drop-shadow-md">
+                  {tile.title}
+                </h3>
+                <p className="mt-1 text-sm text-white/85">{tile.subtitle}</p>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-coral-light transition-transform group-hover:translate-x-1">
                   Shop now <ArrowRight className="h-4 w-4" />
                 </span>
               </div>
