@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Heart, Menu, Search, ShoppingBag, Sparkles, X } from "lucide-react";
 import { useStore } from "@/lib/store-context";
+import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -20,6 +21,7 @@ const NAV = [
 
 export function Header({ onCartOpen }: { onCartOpen: () => void }) {
   const { cartCount, settings, wishlist } = useStore();
+  const { currentOwner } = useAuth();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -75,11 +77,11 @@ export function Header({ onCartOpen }: { onCartOpen: () => void }) {
                     </Link>
                   ))}
                   <Link
-                    href="/admin"
+                    href={currentOwner ? "/admin" : "/admin/signin"}
                     onClick={() => setMobileOpen(false)}
                     className="mt-4 rounded-xl bg-burgundy-light px-3 py-2.5 text-center text-sm font-semibold text-mint"
                   >
-                    Owner Dashboard
+                    {currentOwner ? "Owner Dashboard" : "Owner Sign In"}
                   </Link>
                 </div>
               </SheetContent>
@@ -171,7 +173,18 @@ export function Header({ onCartOpen }: { onCartOpen: () => void }) {
               asChild
               className="ml-1 hidden rounded-full bg-burgundy-light px-4 text-mint shadow-md shadow-black/25 hover:bg-burgundy md:inline-flex"
             >
-              <Link href="/admin">Owner</Link>
+              <Link href={currentOwner ? "/admin" : "/admin/signin"}>
+                {currentOwner ? (
+                  <span className="flex items-center gap-2">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-mint font-serif text-[11px] font-bold text-burgundy-dark">
+                      {currentOwner.name.charAt(0).toUpperCase()}
+                    </span>
+                    Owner
+                  </span>
+                ) : (
+                  "Owner"
+                )}
+              </Link>
             </Button>
           </div>
         </div>

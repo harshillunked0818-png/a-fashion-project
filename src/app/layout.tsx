@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store-context";
+import { AuthProvider } from "@/lib/auth-context";
 import { Toaster } from "@/components/ui/sonner";
 import { StoreShell } from "@/components/store/store-shell";
 
@@ -10,12 +11,14 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800", "900"],
   style: ["normal", "italic"],
+  display: "swap",
 });
 
 const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -33,8 +36,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${playfair.variable} ${inter.variable} font-sans antialiased`}>
         <StoreProvider>
-          <StoreShell>{children}</StoreShell>
-          <Toaster position="top-center" richColors />
+          <AuthProvider>
+            <StoreShell>{children}</StoreShell>
+            <Toaster position="top-center" richColors />
+          </AuthProvider>
         </StoreProvider>
       </body>
     </html>
