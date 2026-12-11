@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store-context";
@@ -20,6 +20,13 @@ const inter = Inter({
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#14B8A6",
+};
 
 export const metadata: Metadata = {
   title: "A Fashion Project — Editorial Luxury Shopping",

@@ -63,14 +63,14 @@ export default function AdminOrdersPage() {
       </p>
 
       {/* Status filter pills */}
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
         {["All", ...STATUSES].map((s) => (
           <button
             key={s}
             type="button"
             onClick={() => setFilter(s)}
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-semibold transition-all",
+              "flex min-h-11 shrink-0 items-center rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all",
               filter === s
                 ? "bg-aqua text-white shadow-md shadow-black/25"
                 : "bg-card text-foreground/70 ring-1 ring-border hover:text-coral-dark"
@@ -182,7 +182,7 @@ export default function AdminOrdersPage() {
                       )}{" "}
                       · Shipping {order.shipping === 0 ? "FREE" : formatINR(order.shipping)}
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex w-full items-center gap-2 sm:w-auto">
                       <span className="text-sm font-medium text-muted-foreground">Status:</span>
                       <Select
                         value={order.status}
@@ -191,7 +191,7 @@ export default function AdminOrdersPage() {
                           toast.success(`Order ${order.id} marked as ${v}`);
                         }}
                       >
-                        <SelectTrigger className="w-40 rounded-full bg-card">
+                        <SelectTrigger className="min-h-11 w-full rounded-full bg-card sm:w-40">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>

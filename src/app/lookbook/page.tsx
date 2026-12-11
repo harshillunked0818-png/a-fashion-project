@@ -28,7 +28,7 @@ export default function LookbookPage() {
           <p className="flex items-center gap-2 text-xs font-bold tracking-[0.3em] text-coral-light uppercase">
             <Sparkles className="h-4 w-4" /> The Lookbook <Sparkles className="h-4 w-4" />
           </p>
-          <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-tight font-bold text-white sm:text-6xl">
+          <h1 className="mt-4 max-w-3xl font-serif text-[clamp(2.25rem,8vw,3.75rem)] leading-tight font-bold text-white">
             Moments, dressed <span className="text-coral-light italic">beautifully</span>
           </h1>
           <p className="mt-4 max-w-xl text-white/85">
@@ -64,7 +64,7 @@ export default function LookbookPage() {
         </div>
 
         {!hydrated ? (
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className="aspect-[3/4] animate-pulse rounded-3xl bg-secondary" />
             ))}
@@ -79,7 +79,7 @@ export default function LookbookPage() {
             </p>
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {featured.map((p, i) => (
               <div key={p.id} className={i % 3 === 1 ? "lg:translate-y-8" : ""}>
                 <ProductCard product={p} />

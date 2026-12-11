@@ -140,7 +140,7 @@ export default function AdminSettingsPage() {
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Button
           onClick={save}
-          className="rounded-full bg-aqua px-7 py-5 font-semibold text-white shadow-md shadow-black/20 hover:bg-aqua-dark"
+          className="min-h-11 w-full rounded-full bg-aqua px-7 py-5 font-semibold text-white shadow-md shadow-black/20 hover:bg-aqua-dark sm:w-auto"
         >
           <Save className="h-4 w-4" /> Save Settings
         </Button>

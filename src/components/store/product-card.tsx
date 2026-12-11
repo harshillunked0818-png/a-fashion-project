@@ -82,7 +82,7 @@ export function ProductCard({ product }: { product: Product }) {
           );
         }}
         className={cn(
-          "absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full shadow-md transition-all hover:scale-110",
+          "absolute top-2 right-2 flex h-11 w-11 items-center justify-center rounded-full shadow-md transition-all hover:scale-110 sm:top-3 sm:right-3 sm:h-9 sm:w-9",
           wished
             ? "bg-aqua text-white"
             : "bg-white/95 text-aqua-dark hover:bg-white"
@@ -91,7 +91,7 @@ export function ProductCard({ product }: { product: Product }) {
         <Heart className={cn("h-4.5 w-4.5", wished && "fill-current")} />
       </button>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[10px] font-bold tracking-[0.22em] text-coral-dark uppercase">
             {product.category}
@@ -104,18 +104,20 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         <Link href={`/product/${product.id}`}>
-          <h3 className="mt-1.5 font-serif text-lg leading-snug font-semibold text-aqua-dark transition-colors hover:text-coral-dark">
+          <h3 className="mt-1.5 line-clamp-2 font-serif text-base leading-snug font-semibold text-aqua-dark transition-colors hover:text-coral-dark sm:text-lg">
             {product.name}
           </h3>
         </Link>
-        <p className="mt-0.5 line-clamp-1 text-sm text-muted-foreground italic">
+        <p className="mt-0.5 hidden text-sm text-muted-foreground italic sm:line-clamp-1 sm:block">
           {product.tagline}
         </p>
 
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-lg font-bold text-aqua-dark">{formatINR(product.price)}</span>
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-2 sm:mt-3">
+          <span className="text-base font-bold text-aqua-dark sm:text-lg">
+            {formatINR(product.price)}
+          </span>
           {product.compareAtPrice && (
-            <span className="text-sm text-muted-foreground line-through">
+            <span className="text-xs text-muted-foreground line-through sm:text-sm">
               {formatINR(product.compareAtPrice)}
             </span>
           )}
@@ -142,7 +144,7 @@ export function ProductCard({ product }: { product: Product }) {
         <Button
           onClick={quickAdd}
           disabled={soldOut}
-          className="mt-4 w-full rounded-full bg-aqua text-white shadow-md shadow-black/20 transition-all hover:bg-aqua-dark disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none"
+          className="mt-3 min-h-11 w-full rounded-full bg-aqua text-sm text-white shadow-md shadow-black/20 transition-all hover:bg-aqua-dark disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none sm:mt-4 sm:text-base"
         >
           <ShoppingBag className="h-4 w-4" />
           {soldOut ? "Sold Out" : "Add to Bag"}

@@ -133,7 +133,7 @@ export function UpiPaymentPanel({
           type="button"
           onClick={() => setTab("qr")}
           className={cn(
-            "flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all",
+            "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all",
             tab === "qr"
               ? "bg-aqua text-white shadow-md shadow-black/20"
               : "bg-secondary text-foreground/70 hover:text-coral-dark"
@@ -146,7 +146,7 @@ export function UpiPaymentPanel({
           type="button"
           onClick={() => setTab("app")}
           className={cn(
-            "flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all",
+            "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all",
             tab === "app"
               ? "bg-aqua text-white shadow-md shadow-black/20"
               : "bg-secondary text-foreground/70 hover:text-coral-dark"
@@ -166,10 +166,10 @@ export function UpiPaymentPanel({
                 <img
                   src={qrDataUrl}
                   alt={`UPI QR code to pay ${formatINR(amount)} to ${payeeName}`}
-                  className="h-56 w-56 sm:h-64 sm:w-64"
+                  className="h-auto w-56 max-w-[70vw] sm:h-64 sm:w-64"
                 />
               ) : (
-                <div className="flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64">
+                <div className="flex h-56 w-56 max-w-[70vw] items-center justify-center sm:h-64 sm:w-64">
                   <Loader2 className="h-8 w-8 animate-spin text-aqua" />
                 </div>
               )}

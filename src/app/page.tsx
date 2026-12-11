@@ -29,13 +29,13 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-aqua-dark/40 via-transparent to-transparent" />
         </div>
 
-        <div className="relative mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-center px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
           <div className="max-w-2xl">
             <Badge className="rounded-full bg-coral/90 px-4 py-1.5 text-[11px] font-bold tracking-[0.22em] text-white uppercase shadow-lg">
               <Sparkles className="mr-1.5 h-3.5 w-3.5" />
               The Autumn Atelier Collection
             </Badge>
-            <h1 className="mt-6 font-serif text-5xl leading-[1.02] font-bold text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mt-6 font-serif text-[clamp(2.5rem,9vw,4.5rem)] leading-[1.02] font-bold text-white">
               Wear the
               <span className="block text-coral-light italic">extraordinary</span>
               every day
@@ -44,11 +44,11 @@ export default function HomePage() {
               One-of-a-kind pieces for women and men, curated like an exhibition. When you see it,
               you&apos;ll know — that&apos;s the feeling we design for.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Button
                 asChild
                 size="lg"
-                className="rounded-full bg-coral px-8 py-6 text-base font-bold text-white shadow-xl shadow-black/25 transition hover:bg-coral-dark"
+                className="min-h-12 w-full rounded-full bg-coral px-8 py-6 text-base font-bold text-white shadow-xl shadow-black/25 transition hover:bg-coral-dark sm:w-auto"
               >
                 <Link href="/shop">
                   Shop the Collection
@@ -59,7 +59,7 @@ export default function HomePage() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="rounded-full border-white/70 bg-transparent px-8 py-6 text-base font-semibold text-white backdrop-blur-sm transition hover:bg-white/15 hover:text-white"
+                className="min-h-12 w-full rounded-full border-white/70 bg-transparent px-8 py-6 text-base font-semibold text-white backdrop-blur-sm transition hover:bg-white/15 hover:text-white sm:w-auto"
               >
                 <Link href="/lookbook">View Lookbook</Link>
               </Button>
@@ -142,7 +142,7 @@ export default function HomePage() {
             <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">
               Handpicked for you
             </p>
-            <h2 className="mt-2 font-serif text-4xl font-bold text-aqua-dark sm:text-5xl">
+            <h2 className="mt-2 font-serif text-3xl font-bold text-aqua-dark sm:text-5xl">
               Featured Pieces
             </h2>
             <p className="mt-2 max-w-lg text-muted-foreground">
@@ -162,13 +162,13 @@ export default function HomePage() {
         </div>
 
         {hydrated && featured.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {featured.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className="aspect-[3/4] animate-pulse rounded-3xl bg-secondary" />
             ))}
@@ -236,7 +236,7 @@ export default function HomePage() {
             <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">
               Loved to pieces
             </p>
-            <h2 className="mt-2 font-serif text-4xl font-bold text-aqua-dark sm:text-5xl">
+            <h2 className="mt-2 font-serif text-3xl font-bold text-aqua-dark sm:text-5xl">
               Bestsellers
             </h2>
           </div>
@@ -252,13 +252,13 @@ export default function HomePage() {
         </div>
 
         {hydrated && bestsellers.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {bestsellers.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className="aspect-[3/4] animate-pulse rounded-3xl bg-secondary" />
             ))}
@@ -295,8 +295,8 @@ export default function HomePage() {
       {hydrated && newIn.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
           <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">Just landed</p>
-          <h2 className="mt-2 font-serif text-4xl font-bold text-aqua-dark">New In</h2>
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <h2 className="mt-2 font-serif text-3xl font-bold text-aqua-dark sm:text-4xl">New In</h2>
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {newIn.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

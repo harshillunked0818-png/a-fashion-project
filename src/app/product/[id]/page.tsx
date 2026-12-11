@@ -111,7 +111,7 @@ export default function ProductPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 pb-28 sm:px-6 sm:pb-8 lg:px-8">
       <Link
         href="/shop"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-coral-dark hover:underline"
@@ -158,14 +158,14 @@ export default function ProductPage() {
           </div>
 
           {gallery.length > 1 && (
-            <div className="mt-4 flex gap-3">
+            <div className="no-scrollbar mt-4 flex gap-3 overflow-x-auto pb-1">
               {gallery.map((g, i) => (
                 <button
                   key={i}
                   type="button"
                   onClick={() => setImageIdx(i)}
                   className={cn(
-                    "h-20 w-16 overflow-hidden rounded-2xl ring-2 transition-all",
+                    "h-20 w-16 shrink-0 overflow-hidden rounded-2xl ring-2 transition-all",
                     imageIdx === i
                       ? "ring-coral"
                       : "opacity-70 ring-transparent hover:opacity-100"
@@ -264,7 +264,7 @@ export default function ProductPage() {
                   aria-label={`Colour ${c}`}
                   onClick={() => setColor(c)}
                   className={cn(
-                    "flex h-10 w-10 items-center justify-center rounded-full ring-2 ring-offset-2 ring-offset-background transition-all",
+                    "flex h-11 w-11 items-center justify-center rounded-full ring-2 ring-offset-2 ring-offset-background transition-all",
                     (color ?? product.colors[0]) === c
                       ? "ring-coral"
                       : "ring-border hover:ring-coral/50"
@@ -304,7 +304,7 @@ export default function ProductPage() {
                     setSizeError(false);
                   }}
                   className={cn(
-                    "min-w-12 rounded-full px-4 py-2.5 text-sm font-semibold ring-1 transition-all",
+                    "min-h-11 min-w-12 rounded-full px-4 py-2.5 text-sm font-semibold ring-1 transition-all",
                     size === s
                       ? "bg-aqua text-white shadow-md shadow-black/25 ring-coral"
                       : "bg-card text-foreground ring-border hover:ring-coral/60",
@@ -435,6 +435,37 @@ export default function ProductPage() {
         </div>
       </div>
 
+      {/* Mobile sticky buy bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(11,59,77,0.12)] backdrop-blur-xl sm:hidden">
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 shrink-0">
+            <p className="truncate text-base leading-tight font-bold text-aqua-dark">
+              {formatINR(product.price)}
+            </p>
+            <p className="text-[11px] leading-tight text-muted-foreground">
+              {size ? `Size ${size}` : "Select a size"}
+            </p>
+          </div>
+          <Button
+            onClick={() => handleAdd(false)}
+            disabled={soldOut}
+            className="min-h-12 flex-1 rounded-full bg-aqua text-base font-semibold text-white shadow-lg shadow-black/20 hover:bg-aqua-dark disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none"
+          >
+            <ShoppingBag className="h-4 w-4" />
+            {soldOut ? "Sold Out" : "Add to Bag"}
+          </Button>
+          <Button
+            onClick={() => handleAdd(true)}
+            disabled={soldOut}
+            variant="outline"
+            className="min-h-12 flex-1 rounded-full border-coral/50 text-base font-semibold text-coral-dark hover:bg-coral/10 disabled:opacity-50"
+          >
+            <Zap className="h-4 w-4 text-coral" />
+            Buy Now
+          </Button>
+        </div>
+      </div>
+
       {/* Related */}
       {related.length > 0 && (
         <section className="mt-20">
@@ -444,7 +475,7 @@ export default function ProductPage() {
           <h2 className="mt-2 font-serif text-3xl font-bold text-aqua-dark sm:text-4xl">
             You may also love
           </h2>
-          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

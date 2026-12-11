@@ -329,7 +329,7 @@ export default function CheckoutPage() {
 
   /* ---------- CHECKOUT FORM ---------- */
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-10 pb-32 sm:px-6 lg:px-8 lg:pb-10">
       <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">Secure Checkout</p>
       <h1 className="mt-2 font-serif text-4xl font-bold text-aqua-dark sm:text-5xl">
         Almost yours
@@ -453,7 +453,7 @@ export default function CheckoutPage() {
                     <button
                       type="button"
                       onClick={() => setPayment(opt.id)}
-                      className="flex w-full items-center gap-4 p-4 text-left"
+                      className="flex min-h-16 w-full items-center gap-4 p-4 text-left"
                     >
                       <span
                         className={cn(
@@ -632,7 +632,7 @@ export default function CheckoutPage() {
               <button
                 type="button"
                 onClick={() => setAppliedCoupon(null)}
-                className="text-xs font-semibold text-destructive hover:underline"
+                className="flex min-h-11 items-center px-2 text-xs font-semibold text-destructive hover:underline"
               >
                 Remove
               </button>
@@ -643,14 +643,14 @@ export default function CheckoutPage() {
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
                 placeholder="Discount code (try WELCOME10)"
-                className="rounded-full bg-card uppercase"
+                className="min-h-11 rounded-full bg-card uppercase"
                 onKeyDown={(e) => e.key === "Enter" && applyCoupon()}
               />
               <Button
                 type="button"
                 onClick={applyCoupon}
                 variant="outline"
-                className="shrink-0 rounded-full border-coral/40 font-semibold text-coral hover:bg-secondary"
+                className="min-h-11 shrink-0 rounded-full border-coral/40 font-semibold text-coral hover:bg-secondary"
               >
                 Apply
               </Button>
@@ -688,7 +688,7 @@ export default function CheckoutPage() {
           <Button
             onClick={handlePay}
             disabled={step === "processing"}
-            className="mt-6 w-full rounded-full bg-aqua py-6 text-base font-bold text-white shadow-lg shadow-black/20 hover:bg-aqua-dark disabled:opacity-70"
+            className="mt-6 hidden min-h-12 w-full rounded-full bg-aqua py-6 text-base font-bold text-white shadow-lg shadow-black/20 hover:bg-aqua-dark disabled:opacity-70 lg:inline-flex"
           >
             {step === "processing" ? (
               <>
@@ -718,6 +718,45 @@ export default function CheckoutPage() {
             256-bit encrypted · PCI-DSS compliant gateway
           </p>
         </aside>
+      </div>
+
+      {/* Mobile sticky pay bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(11,59,77,0.12)] backdrop-blur-xl lg:hidden">
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 shrink-0">
+            <p className="text-[11px] leading-tight font-semibold tracking-wider text-muted-foreground uppercase">
+              Total
+            </p>
+            <p className="text-lg leading-tight font-bold text-aqua-dark">{formatINR(total)}</p>
+          </div>
+          <Button
+            onClick={handlePay}
+            disabled={step === "processing"}
+            className="min-h-12 flex-1 rounded-full bg-aqua text-base font-bold text-white shadow-lg shadow-black/20 hover:bg-aqua-dark disabled:opacity-70"
+          >
+            {step === "processing" ? (
+              <>
+                <Loader2 className="h-5 w-5 animate-spin" />
+                Processing…
+              </>
+            ) : payment === "cod" ? (
+              <>
+                <Banknote className="h-5 w-5" />
+                Place Order · Pay on Delivery
+              </>
+            ) : payment === "upi" ? (
+              <>
+                <Smartphone className="h-5 w-5" />
+                Pay with UPI
+              </>
+            ) : (
+              <>
+                <Lock className="h-5 w-5" />
+                Pay Securely
+              </>
+            )}
+          </Button>
+        </div>
       </div>
     </div>
   );

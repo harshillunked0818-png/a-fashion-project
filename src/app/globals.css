@@ -94,10 +94,22 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Prevent any stray element from causing horizontal scroll on phones */
+    overflow-x: clip;
   }
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "ss01", "cv11";
+    overflow-x: clip;
+    /* Respect notches / home indicators on modern phones */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  /* Images & media never overflow their containers */
+  img,
+  video,
+  svg {
+    max-width: 100%;
   }
   ::selection {
     background: hsl(var(--primary));

@@ -127,7 +127,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               <span className="flex items-center gap-2">
                 <Link
                   href="/"
-                  className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-aqua-dark"
+                  className="flex min-h-11 items-center gap-1.5 rounded-full bg-secondary px-3.5 py-1.5 text-xs font-semibold text-aqua-dark"
                 >
                   <Store className="h-3.5 w-3.5" /> Store
                 </Link>
@@ -135,7 +135,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={handleSignOut}
                   aria-label="Sign out"
-                  className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-aqua-dark"
+                  className="flex min-h-11 items-center gap-1.5 rounded-full bg-secondary px-3.5 py-1.5 text-xs font-semibold text-aqua-dark"
                 >
                   <LogOut className="h-3.5 w-3.5" /> Sign out
                 </button>
@@ -153,7 +153,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap",
+                      "flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap",
                       active
                         ? "bg-coral text-white"
                         : "bg-secondary text-foreground/70"

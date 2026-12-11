@@ -160,15 +160,15 @@ export default function AdminSalesPage() {
       </p>
 
       {/* Range selector */}
-      <div className="mt-6 flex flex-wrap items-center gap-2">
-        <CalendarDays className="h-4.5 w-4.5 text-coral" />
+      <div className="no-scrollbar -mx-4 mt-6 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+        <CalendarDays className="h-4.5 w-4.5 shrink-0 text-coral" />
         {RANGES.map((r) => (
           <button
             key={r.id}
             type="button"
             onClick={() => setRange(r.id)}
             className={cn(
-              "rounded-full px-5 py-2.5 text-sm font-semibold transition-all",
+              "min-h-11 shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-all",
               range === r.id
                 ? "bg-aqua text-white shadow-md shadow-black/25"
                 : "bg-card text-foreground/70 ring-1 ring-border hover:text-coral-dark"
@@ -270,21 +270,21 @@ export default function AdminSalesPage() {
               <AreaChart data={chartData} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
                 <defs>
                   <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#A8C3B2" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#A8C3B2" stopOpacity={0.02} />
+                    <stop offset="0%" stopColor="#14B8A6" stopOpacity={0.35} />
+                    <stop offset="100%" stopColor="#14B8A6" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#D7E8E4" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 11, fill: "#A8C3B2" }}
-                  axisLine={{ stroke: "#6E3542" }}
+                  tick={{ fontSize: 11, fill: "#0B3B4D" }}
+                  axisLine={{ stroke: "#0B3B4D" }}
                   tickLine={false}
                   interval="preserveStartEnd"
                 />
                 <YAxis
                   tickFormatter={fmtAxis}
-                  tick={{ fontSize: 11, fill: "#A8C3B2" }}
+                  tick={{ fontSize: 11, fill: "#0B3B4D" }}
                   axisLine={false}
                   tickLine={false}
                   width={64}
@@ -293,10 +293,13 @@ export default function AdminSalesPage() {
                   formatter={(value: number) => [formatINR(value), "Revenue"]}
                   contentStyle={{
                     borderRadius: 16,
-                    border: "1px solid #6E3542",
-                    background: "#5E2432",
+                    border: "1px solid #0B3B4D",
+                    background: "#0B3B4D",
+                    color: "#FFFFFF",
                     fontSize: 13,
                   }}
+                  labelStyle={{ color: "#FFFFFF" }}
+                  itemStyle={{ color: "#FFFFFF" }}
                 />
                 <Area
                   type="monotone"
@@ -325,13 +328,13 @@ export default function AdminSalesPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#D7E8E4" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 11, fill: "#A8C3B2" }}
-                  axisLine={{ stroke: "#6E3542" }}
+                  tick={{ fontSize: 11, fill: "#0B3B4D" }}
+                  axisLine={{ stroke: "#0B3B4D" }}
                   tickLine={false}
                   interval="preserveStartEnd"
                 />
                 <YAxis
-                  tick={{ fontSize: 11, fill: "#A8C3B2" }}
+                  tick={{ fontSize: 11, fill: "#0B3B4D" }}
                   axisLine={false}
                   tickLine={false}
                   width={40}
@@ -340,10 +343,13 @@ export default function AdminSalesPage() {
                   formatter={(value: number) => [value, "Orders"]}
                   contentStyle={{
                     borderRadius: 16,
-                    border: "1px solid #6E3542",
-                    background: "#5E2432",
+                    border: "1px solid #0B3B4D",
+                    background: "#0B3B4D",
+                    color: "#FFFFFF",
                     fontSize: 13,
                   }}
+                  labelStyle={{ color: "#FFFFFF" }}
+                  itemStyle={{ color: "#FFFFFF" }}
                 />
                 <Bar dataKey="orders" fill="#F96A47" radius={[8, 8, 0, 0]} maxBarSize={44} />
               </BarChart>
@@ -360,7 +366,7 @@ export default function AdminSalesPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
+          <div className="-mx-6 overflow-x-auto px-6">
             <Table>
               <TableHeader>
                 <TableRow>

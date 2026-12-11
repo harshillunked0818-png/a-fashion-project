@@ -138,7 +138,7 @@ export default function AdminDashboardPage() {
         </div>
         <Button
           asChild
-          className="rounded-full bg-aqua text-white shadow-md shadow-black/25 hover:bg-aqua-dark"
+          className="min-h-11 w-full rounded-full bg-aqua text-white shadow-md shadow-black/25 hover:bg-aqua-dark sm:w-auto"
         >
           <Link href="/admin/sales">
             <TrendingUp className="h-4 w-4" /> Open Sales Tracker

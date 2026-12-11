@@ -84,7 +84,7 @@ export default function AdminDiscountsPage() {
             </div>
             <Button
               onClick={create}
-              className="rounded-full bg-aqua px-6 text-white shadow-md shadow-black/20 hover:bg-aqua-dark"
+              className="min-h-11 w-full rounded-full bg-aqua px-6 text-white shadow-md shadow-black/20 hover:bg-aqua-dark sm:w-auto"
             >
               <Plus className="h-4 w-4" /> Create
             </Button>

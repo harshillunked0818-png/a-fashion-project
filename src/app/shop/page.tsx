@@ -89,14 +89,14 @@ function ShopInner() {
 
       {/* Toolbar */}
       <div className="mt-8 flex flex-col gap-4 rounded-3xl bg-card p-4 shadow-sm ring-1 ring-border/70 lg:flex-row lg:items-center">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0">
           {CATEGORIES.map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setCategory(c)}
               className={cn(
-                "rounded-full px-4 py-2 text-sm font-semibold transition-all",
+                "min-h-11 shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all",
                 category === c
                   ? "bg-aqua text-white shadow-md shadow-black/25"
                   : "bg-secondary text-foreground/70 hover:bg-accent hover:text-coral-dark"
@@ -109,7 +109,7 @@ function ShopInner() {
             type="button"
             onClick={() => setOnlyFeatured((v) => !v)}
             className={cn(
-              "flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all",
+              "flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all",
               onlyFeatured
                 ? "bg-coral text-white shadow-md"
                 : "bg-secondary text-foreground/70 hover:bg-accent hover:text-coral-dark"
@@ -121,7 +121,7 @@ function ShopInner() {
             type="button"
             onClick={() => setOnlyWishlist((v) => !v)}
             className={cn(
-              "flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all",
+              "flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all",
               onlyWishlist
                 ? "bg-aqua text-white shadow-md shadow-black/25"
                 : "bg-secondary text-foreground/70 hover:bg-accent hover:text-coral-dark"
@@ -137,19 +137,19 @@ function ShopInner() {
         </div>
 
         <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center lg:justify-end">
-          <div className="relative sm:w-64">
+          <div className="relative w-full sm:w-64">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search pieces…"
-              className="rounded-full border-border bg-card pl-10"
+              className="min-h-11 rounded-full border-border bg-card pl-10"
             />
           </div>
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 shrink-0 text-muted-foreground" />
             <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-              <SelectTrigger className="w-44 rounded-full bg-card">
+              <SelectTrigger className="min-h-11 w-full rounded-full bg-card sm:w-44">
                 <SelectValue placeholder="Sort by" />
               </SelectTrigger>
               <SelectContent>
@@ -175,7 +175,7 @@ function ShopInner() {
       </p>
 
       {!hydrated ? (
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
             <div key={i} className="aspect-[3/4] animate-pulse rounded-3xl bg-secondary" />
           ))}
@@ -206,7 +206,7 @@ function ShopInner() {
           </Button>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
@@ -220,9 +220,9 @@ export default function ShopPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="h-10 w-64 animate-pulse rounded-full bg-secondary" />
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="h-10 w-64 animate-pulse rounded-full bg-secondary" />
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className="aspect-[3/4] animate-pulse rounded-3xl bg-secondary" />
             ))}

@@ -160,19 +160,19 @@ export default function AdminProductsPage() {
         </div>
         <Button
           onClick={openAdd}
-          className="rounded-full bg-aqua text-white shadow-md shadow-black/25 hover:bg-aqua-dark"
+          className="min-h-11 w-full rounded-full bg-aqua text-white shadow-md shadow-black/25 hover:bg-aqua-dark sm:w-auto"
         >
           <Plus className="h-4 w-4" /> Add Product
         </Button>
       </div>
 
-      <div className="relative mt-6 max-w-md">
+      <div className="relative mt-6 w-full max-w-md">
         <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search products…"
-          className="rounded-full bg-card pl-10"
+          className="min-h-11 rounded-full bg-card pl-10"
         />
       </div>
 
@@ -211,7 +211,7 @@ export default function AdminProductsPage() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-8 w-8 rounded-full text-coral hover:bg-secondary"
+                      className="h-11 w-11 rounded-full text-coral hover:bg-secondary sm:h-9 sm:w-9"
                       onClick={() => openEdit(p)}
                       aria-label={`Edit ${p.name}`}
                     >
@@ -220,7 +220,7 @@ export default function AdminProductsPage() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-8 w-8 rounded-full text-destructive hover:bg-destructive/10"
+                      className="h-11 w-11 rounded-full text-destructive hover:bg-destructive/10 sm:h-9 sm:w-9"
                       onClick={() => setToDelete(p)}
                       aria-label={`Delete ${p.name}`}
                     >

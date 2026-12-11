@@ -23,7 +23,10 @@ export function CartDrawer({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="flex w-full max-w-md flex-col bg-card p-0">
+      <SheetContent
+        side="right"
+        className="flex w-full max-w-md flex-col bg-card p-0 [padding-bottom:env(safe-area-inset-bottom)]"
+      >
         <SheetHeader className="border-b border-border px-6 py-5">
           <SheetTitle className="flex items-center gap-2 font-serif text-xl text-aqua-dark">
             <ShoppingBag className="h-5 w-5 text-coral" />
@@ -98,7 +101,7 @@ export function CartDrawer({
                           type="button"
                           aria-label="Remove item"
                           onClick={() => removeFromCart(item.productId, item.size, item.color)}
-                          className="text-muted-foreground transition-colors hover:text-destructive"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -114,7 +117,7 @@ export function CartDrawer({
                             onClick={() =>
                               updateQty(item.productId, item.size, item.color, item.qty - 1)
                             }
-                            className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary shadow-sm transition hover:bg-aqua/20"
+                            className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary shadow-sm transition hover:bg-aqua/20"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -125,7 +128,7 @@ export function CartDrawer({
                             onClick={() =>
                               updateQty(item.productId, item.size, item.color, item.qty + 1)
                             }
-                            className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary shadow-sm transition hover:bg-aqua/20"
+                            className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary shadow-sm transition hover:bg-aqua/20"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>

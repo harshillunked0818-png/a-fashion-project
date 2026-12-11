@@ -62,7 +62,7 @@ export default function OwnerSignInPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-secondary px-4 py-10">
+    <div className="flex min-h-[100dvh] items-center justify-center bg-secondary px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-coral font-serif text-2xl font-bold text-white shadow-lg shadow-black/20">
