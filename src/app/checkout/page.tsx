@@ -185,10 +185,10 @@ export default function CheckoutPage() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
         <div className="rounded-[2rem] bg-card p-8 text-center shadow-lg ring-1 ring-border/70 sm:p-12">
-          <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-mint/15">
-            <CheckCircle2 className="h-11 w-11 text-mint" />
+          <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-coral/15">
+            <CheckCircle2 className="h-11 w-11 text-coral" />
           </span>
-          <h1 className="mt-6 font-serif text-4xl font-bold text-mint">
+          <h1 className="mt-6 font-serif text-4xl font-bold text-aqua-dark">
             Order placed, {placedOrder.customerName.split(" ")[0]}!
           </h1>
           <p className="mt-3 text-muted-foreground">
@@ -199,7 +199,7 @@ export default function CheckoutPage() {
           <div className="mx-auto mt-8 max-w-md space-y-3 rounded-2xl bg-secondary/70 p-5 text-left text-sm">
             <div className="flex justify-between">
               <span className="text-muted-foreground">Order ID</span>
-              <span className="font-bold text-mint">{placedOrder.id}</span>
+              <span className="font-bold text-aqua-dark">{placedOrder.id}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Items</span>
@@ -227,26 +227,26 @@ export default function CheckoutPage() {
             <Separator />
             <div className="flex justify-between text-base">
               <span className="font-semibold">Total</span>
-              <span className="font-bold text-mint">{formatINR(placedOrder.total)}</span>
+              <span className="font-bold text-aqua-dark">{formatINR(placedOrder.total)}</span>
             </div>
           </div>
 
           <p className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Truck className="h-4 w-4 text-mint" />
+            <Truck className="h-4 w-4 text-coral" />
             Estimated delivery in 3–5 business days. Track it anytime from your order email.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button
               asChild
-              className="rounded-full bg-burgundy-light px-7 py-5 font-semibold text-mint hover:bg-burgundy"
+              className="rounded-full bg-aqua px-7 py-5 font-semibold text-white hover:bg-aqua-dark"
             >
               <Link href="/shop">Continue Shopping</Link>
             </Button>
             <Button
               asChild
               variant="outline"
-              className="rounded-full border-mint/30 px-7 py-5 font-semibold text-mint hover:bg-secondary"
+              className="rounded-full border-coral/40 px-7 py-5 font-semibold text-coral-dark hover:bg-secondary"
             >
               <Link href="/">Back to Home</Link>
             </Button>
@@ -261,15 +261,15 @@ export default function CheckoutPage() {
     return (
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 px-4 py-24 text-center">
         <span className="flex h-20 w-20 items-center justify-center rounded-full bg-secondary">
-          <CreditCard className="h-9 w-9 text-mint/60" />
+          <CreditCard className="h-9 w-9 text-coral/60" />
         </span>
-        <h1 className="font-serif text-3xl font-bold text-mint">Your bag is empty</h1>
+        <h1 className="font-serif text-3xl font-bold text-aqua-dark">Your bag is empty</h1>
         <p className="text-muted-foreground">
           Add something beautiful first — checkout will be right here waiting.
         </p>
         <Button
           asChild
-          className="rounded-full bg-burgundy-light px-7 py-5 font-semibold text-mint hover:bg-burgundy"
+          className="rounded-full bg-aqua px-7 py-5 font-semibold text-white hover:bg-aqua-dark"
           onClick={() => router.push("/shop")}
         >
           <Link href="/shop">Browse the Collection</Link>
@@ -281,12 +281,12 @@ export default function CheckoutPage() {
   /* ---------- CHECKOUT FORM ---------- */
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">Secure Checkout</p>
-      <h1 className="mt-2 font-serif text-4xl font-bold text-mint sm:text-5xl">
+      <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">Secure Checkout</p>
+      <h1 className="mt-2 font-serif text-4xl font-bold text-aqua-dark sm:text-5xl">
         Almost yours
       </h1>
       <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-        <Lock className="h-4 w-4 text-mint" />
+        <Lock className="h-4 w-4 text-coral" />
         Payments are encrypted and processed securely. We never store your card details.
       </p>
 
@@ -295,8 +295,8 @@ export default function CheckoutPage() {
         <div className="space-y-6">
           {/* Delivery */}
           <section className="rounded-3xl bg-card p-6 shadow-sm ring-1 ring-border/70 sm:p-8">
-            <h2 className="flex items-center gap-2.5 font-serif text-2xl font-semibold text-mint">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-burgundy-light text-sm font-bold text-mint">
+            <h2 className="flex items-center gap-2.5 font-serif text-2xl font-semibold text-aqua-dark">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-coral text-sm font-bold text-white">
                 1
               </span>
               Delivery Details
@@ -380,8 +380,8 @@ export default function CheckoutPage() {
 
           {/* Payment */}
           <section className="rounded-3xl bg-card p-6 shadow-sm ring-1 ring-border/70 sm:p-8">
-            <h2 className="flex items-center gap-2.5 font-serif text-2xl font-semibold text-mint">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-burgundy-light text-sm font-bold text-mint">
+            <h2 className="flex items-center gap-2.5 font-serif text-2xl font-semibold text-aqua-dark">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-coral text-sm font-bold text-white">
                 2
               </span>
               Payment Method
@@ -397,8 +397,8 @@ export default function CheckoutPage() {
                     className={cn(
                       "rounded-2xl ring-1 transition-all",
                       selected
-                        ? "bg-secondary/60 ring-mint"
-                        : "bg-burgundy-light ring-border hover:ring-mint/40"
+                        ? "bg-secondary/60 ring-coral"
+                        : "bg-card ring-border hover:ring-coral/40"
                     )}
                   >
                     <button
@@ -409,22 +409,22 @@ export default function CheckoutPage() {
                       <span
                         className={cn(
                           "flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
-                          selected ? "bg-burgundy-light text-mint" : "bg-secondary text-mint"
+                          selected ? "bg-aqua text-white" : "bg-secondary text-aqua-dark"
                         )}
                       >
                         <Icon className="h-5 w-5" />
                       </span>
                       <span className="flex-1">
-                        <span className="block font-semibold text-mint">{opt.label}</span>
+                        <span className="block font-semibold text-aqua-dark">{opt.label}</span>
                         <span className="block text-sm text-muted-foreground">{opt.desc}</span>
                       </span>
                       <span
                         className={cn(
                           "flex h-5 w-5 shrink-0 items-center justify-center rounded-full ring-2",
-                          selected ? "ring-mint" : "ring-border"
+                          selected ? "ring-coral" : "ring-border"
                         )}
                       >
-                        {selected && <span className="h-2.5 w-2.5 rounded-full bg-burgundy-light" />}
+                        {selected && <span className="h-2.5 w-2.5 rounded-full bg-coral" />}
                       </span>
                     </button>
 
@@ -441,7 +441,7 @@ export default function CheckoutPage() {
                             }}
                             placeholder="1234 5678 9012 3456"
                             inputMode="numeric"
-                            className="mt-1.5 rounded-xl bg-burgundy-light"
+                            className="mt-1.5 rounded-xl bg-card"
                           />
                           {errors.cardNumber && (
                             <p className="mt-1 text-xs text-destructive">{errors.cardNumber}</p>
@@ -457,7 +457,7 @@ export default function CheckoutPage() {
                               setErrors((er) => ({ ...er, cardName: "" }));
                             }}
                             placeholder="As printed on card"
-                            className="mt-1.5 rounded-xl bg-burgundy-light"
+                            className="mt-1.5 rounded-xl bg-card"
                           />
                           {errors.cardName && (
                             <p className="mt-1 text-xs text-destructive">{errors.cardName}</p>
@@ -474,7 +474,7 @@ export default function CheckoutPage() {
                             }}
                             placeholder="12/28"
                             inputMode="numeric"
-                            className="mt-1.5 rounded-xl bg-burgundy-light"
+                            className="mt-1.5 rounded-xl bg-card"
                           />
                           {errors.cardExpiry && (
                             <p className="mt-1 text-xs text-destructive">{errors.cardExpiry}</p>
@@ -495,14 +495,14 @@ export default function CheckoutPage() {
                             }}
                             placeholder="•••"
                             inputMode="numeric"
-                            className="mt-1.5 rounded-xl bg-burgundy-light"
+                            className="mt-1.5 rounded-xl bg-card"
                           />
                           {errors.cardCvv && (
                             <p className="mt-1 text-xs text-destructive">{errors.cardCvv}</p>
                           )}
                         </div>
                         <p className="flex items-center gap-1.5 text-xs text-muted-foreground sm:col-span-2">
-                          <ShieldCheck className="h-3.5 w-3.5 text-mint" />
+                          <ShieldCheck className="h-3.5 w-3.5 text-coral" />
                           Demo gateway — use any 16-digit number, e.g. 4242 4242 4242 4242.
                         </p>
                       </div>
@@ -519,7 +519,7 @@ export default function CheckoutPage() {
                             setErrors((er) => ({ ...er, upiId: "" }));
                           }}
                           placeholder="yourname@okhdfcbank"
-                          className="mt-1.5 rounded-xl bg-burgundy-light"
+                          className="mt-1.5 rounded-xl bg-card"
                         />
                         {errors.upiId && (
                           <p className="mt-1 text-xs text-destructive">{errors.upiId}</p>
@@ -534,7 +534,7 @@ export default function CheckoutPage() {
                     {selected && opt.id === "cod" && (
                       <div className="border-t border-border/70 p-4">
                         <p className="text-sm text-muted-foreground">
-                          Pay <span className="font-bold text-mint">{formatINR(total)}</span>{" "}
+                          Pay <span className="font-bold text-aqua-dark">{formatINR(total)}</span>{" "}
                           in cash (or UPI) when your order is delivered. Please keep exact change
                           handy.
                         </p>
@@ -549,7 +549,7 @@ export default function CheckoutPage() {
 
         {/* Right: summary */}
         <aside className="h-fit rounded-3xl bg-card p-6 shadow-sm ring-1 ring-border/70 lg:sticky lg:top-32">
-          <h2 className="font-serif text-2xl font-semibold text-mint">Order Summary</h2>
+          <h2 className="font-serif text-2xl font-semibold text-aqua-dark">Order Summary</h2>
 
           <ul className="mt-5 space-y-4">
             {cart.map((item) => (
@@ -561,12 +561,12 @@ export default function CheckoutPage() {
                   className="h-16 w-14 shrink-0 rounded-xl object-cover"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-mint">{item.name}</p>
+                  <p className="truncate text-sm font-semibold text-coral">{item.name}</p>
                   <p className="text-xs text-muted-foreground">
                     {item.color} · {item.size} · Qty {item.qty}
                   </p>
                 </div>
-                <p className="text-sm font-bold text-mint">
+                <p className="text-sm font-bold text-aqua-dark">
                   {formatINR(item.price * item.qty)}
                 </p>
               </li>
@@ -577,8 +577,8 @@ export default function CheckoutPage() {
 
           {/* Coupon */}
           {appliedCoupon ? (
-            <div className="flex items-center justify-between rounded-2xl bg-mint/15 px-4 py-3">
-              <span className="flex items-center gap-2 text-sm font-semibold text-mint-light">
+            <div className="flex items-center justify-between rounded-2xl bg-coral/15 px-4 py-3">
+              <span className="flex items-center gap-2 text-sm font-semibold text-coral-dark">
                 <BadgePercent className="h-4 w-4" />
                 {appliedCoupon.code} · {appliedCoupon.percent}% off applied
               </span>
@@ -596,14 +596,14 @@ export default function CheckoutPage() {
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
                 placeholder="Discount code (try WELCOME10)"
-                className="rounded-full bg-burgundy-light uppercase"
+                className="rounded-full bg-card uppercase"
                 onKeyDown={(e) => e.key === "Enter" && applyCoupon()}
               />
               <Button
                 type="button"
                 onClick={applyCoupon}
                 variant="outline"
-                className="shrink-0 rounded-full border-mint/40 font-semibold text-mint hover:bg-secondary"
+                className="shrink-0 rounded-full border-coral/40 font-semibold text-coral hover:bg-secondary"
               >
                 Apply
               </Button>
@@ -616,7 +616,7 @@ export default function CheckoutPage() {
               <span className="font-semibold">{formatINR(cartSubtotal)}</span>
             </div>
             {discountAmount > 0 && (
-              <div className="flex justify-between text-mint">
+              <div className="flex justify-between text-coral">
                 <span>Discount ({appliedCoupon?.code})</span>
                 <span className="font-semibold">−{formatINR(discountAmount)}</span>
               </div>
@@ -625,7 +625,7 @@ export default function CheckoutPage() {
               <span className="text-muted-foreground">Shipping</span>
               <span className="font-semibold">
                 {shipping === 0 ? (
-                  <span className="text-mint">FREE</span>
+                  <span className="text-coral">FREE</span>
                 ) : (
                   formatINR(shipping)
                 )}
@@ -633,15 +633,15 @@ export default function CheckoutPage() {
             </div>
             <Separator />
             <div className="flex justify-between text-lg">
-              <span className="font-bold text-mint">Total</span>
-              <span className="font-bold text-mint">{formatINR(total)}</span>
+              <span className="font-bold text-aqua-dark">Total</span>
+              <span className="font-bold text-aqua-dark">{formatINR(total)}</span>
             </div>
           </div>
 
           <Button
             onClick={handlePay}
             disabled={step === "processing"}
-            className="mt-6 w-full rounded-full bg-burgundy-light py-6 text-base font-bold text-mint shadow-lg shadow-black/25 hover:bg-burgundy disabled:opacity-70"
+            className="mt-6 w-full rounded-full bg-aqua py-6 text-base font-bold text-white shadow-lg shadow-black/20 hover:bg-aqua-dark disabled:opacity-70"
           >
             {step === "processing" ? (
               <>
@@ -662,7 +662,7 @@ export default function CheckoutPage() {
           </Button>
 
           <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
-            <ShieldCheck className="h-3.5 w-3.5 text-mint" />
+            <ShieldCheck className="h-3.5 w-3.5 text-coral" />
             256-bit encrypted · PCI-DSS compliant gateway
           </p>
         </aside>

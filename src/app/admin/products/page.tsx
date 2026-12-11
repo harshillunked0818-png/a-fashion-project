@@ -148,10 +148,10 @@ export default function AdminProductsPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">
+          <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">
             Owner Control
           </p>
-          <h1 className="mt-1.5 font-serif text-4xl font-bold text-mint">
+          <h1 className="mt-1.5 font-serif text-4xl font-bold text-aqua-dark">
             Products &amp; Stock
           </h1>
           <p className="mt-1 text-muted-foreground">
@@ -160,7 +160,7 @@ export default function AdminProductsPage() {
         </div>
         <Button
           onClick={openAdd}
-          className="rounded-full bg-burgundy-light text-mint shadow-md shadow-black/25 hover:bg-burgundy"
+          className="rounded-full bg-aqua text-white shadow-md shadow-black/25 hover:bg-aqua-dark"
         >
           <Plus className="h-4 w-4" /> Add Product
         </Button>
@@ -184,7 +184,7 @@ export default function AdminProductsPage() {
         </div>
       ) : filtered.length === 0 ? (
         <div className="mt-8 rounded-3xl bg-card px-6 py-16 text-center ring-1 ring-border/70">
-          <p className="font-serif text-2xl font-semibold text-mint">No pieces found</p>
+          <p className="font-serif text-2xl font-semibold text-aqua-dark">No pieces found</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Try another search, or add your first product.
           </p>
@@ -204,14 +204,14 @@ export default function AdminProductsPage() {
               />
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
-                  <p className="truncate font-serif text-lg font-semibold text-mint">
+                  <p className="truncate font-serif text-lg font-semibold text-aqua-dark">
                     {p.name}
                   </p>
                   <div className="flex shrink-0 gap-1">
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-8 w-8 rounded-full text-mint hover:bg-secondary"
+                      className="h-8 w-8 rounded-full text-coral hover:bg-secondary"
                       onClick={() => openEdit(p)}
                       aria-label={`Edit ${p.name}`}
                     >
@@ -228,11 +228,11 @@ export default function AdminProductsPage() {
                     </Button>
                   </div>
                 </div>
-                <p className="text-xs font-semibold tracking-wide text-mint uppercase">
+                <p className="text-xs font-semibold tracking-wide text-coral-dark uppercase">
                   {p.category}
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                  <span className="font-bold text-mint">{formatINR(p.price)}</span>
+                  <span className="font-bold text-aqua-dark">{formatINR(p.price)}</span>
                   {p.compareAtPrice && (
                     <span className="text-sm text-muted-foreground line-through">
                       {formatINR(p.compareAtPrice)}
@@ -246,14 +246,14 @@ export default function AdminProductsPage() {
                       p.stock === 0
                         ? "bg-destructive text-destructive-foreground"
                         : p.stock <= 5
-                          ? "bg-mint text-burgundy-dark"
-                          : "bg-mint/15 text-mint-light"
+                          ? "bg-coral text-white"
+                          : "bg-coral/15 text-coral-dark"
                     )}
                   >
                     {p.stock === 0 ? "Sold out" : `${p.stock} in stock`}
                   </Badge>
                   {p.featured && (
-                    <Badge className="rounded-full bg-burgundy-light text-mint">
+                    <Badge className="rounded-full bg-aqua text-white">
                       <Sparkles className="mr-1 h-3 w-3" /> Featured
                     </Badge>
                   )}
@@ -276,9 +276,9 @@ export default function AdminProductsPage() {
 
       {/* Add/Edit dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl bg-burgundy-light sm:max-w-2xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl bg-card sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle className="font-serif text-2xl text-mint">
+            <DialogTitle className="font-serif text-2xl text-aqua-dark">
               {editing ? "Edit Product" : "Add a New Piece"}
             </DialogTitle>
             <DialogDescription>
@@ -372,7 +372,7 @@ export default function AdminProductsPage() {
             <Button variant="outline" className="rounded-full" onClick={() => setDialogOpen(false)}>
               Cancel
             </Button>
-            <Button className="rounded-full bg-burgundy-light text-mint hover:bg-burgundy" onClick={save}>
+            <Button className="rounded-full bg-aqua text-white hover:bg-aqua-dark" onClick={save}>
               {editing ? "Save Changes" : "Add Product"}
             </Button>
           </DialogFooter>
@@ -381,9 +381,9 @@ export default function AdminProductsPage() {
 
       {/* Delete confirm */}
       <AlertDialog open={!!toDelete} onOpenChange={(o) => !o && setToDelete(null)}>
-        <AlertDialogContent className="rounded-3xl bg-burgundy-light">
+        <AlertDialogContent className="rounded-3xl bg-card">
           <AlertDialogHeader>
-            <AlertDialogTitle className="font-serif text-mint">
+            <AlertDialogTitle className="font-serif text-aqua-dark">
               Delete “{toDelete?.name}”?
             </AlertDialogTitle>
             <AlertDialogDescription>

@@ -75,10 +75,10 @@ function ShopInner() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="max-w-2xl">
-        <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">
+        <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">
           The Collection
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-bold text-mint sm:text-5xl">
+        <h1 className="mt-2 font-serif text-4xl font-bold text-aqua-dark sm:text-5xl">
           {onlyWishlist ? "Your Wishlist" : "Shop All Pieces"}
         </h1>
         <p className="mt-2 text-muted-foreground">
@@ -98,8 +98,8 @@ function ShopInner() {
               className={cn(
                 "rounded-full px-4 py-2 text-sm font-semibold transition-all",
                 category === c
-                  ? "bg-burgundy-light text-mint shadow-md shadow-black/25"
-                  : "bg-secondary text-foreground/70 hover:bg-accent hover:text-mint"
+                  ? "bg-aqua text-white shadow-md shadow-black/25"
+                  : "bg-secondary text-foreground/70 hover:bg-accent hover:text-coral-dark"
               )}
             >
               {c}
@@ -111,8 +111,8 @@ function ShopInner() {
             className={cn(
               "flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all",
               onlyFeatured
-                ? "bg-mint text-burgundy-dark shadow-md"
-                : "bg-secondary text-foreground/70 hover:bg-accent hover:text-mint"
+                ? "bg-coral text-white shadow-md"
+                : "bg-secondary text-foreground/70 hover:bg-accent hover:text-coral-dark"
             )}
           >
             <Sparkles className="h-3.5 w-3.5" /> Featured
@@ -123,13 +123,13 @@ function ShopInner() {
             className={cn(
               "flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-all",
               onlyWishlist
-                ? "bg-burgundy-light text-mint shadow-md shadow-black/25"
-                : "bg-secondary text-foreground/70 hover:bg-accent hover:text-mint"
+                ? "bg-aqua text-white shadow-md shadow-black/25"
+                : "bg-secondary text-foreground/70 hover:bg-accent hover:text-coral-dark"
             )}
           >
             <Heart className={cn("h-3.5 w-3.5", onlyWishlist && "fill-current")} /> Wishlist
             {wishlist.length > 0 && (
-              <span className="rounded-full bg-burgundy-light/25 px-1.5 text-[11px] font-bold">
+              <span className="rounded-full bg-aqua/25 px-1.5 text-[11px] font-bold">
                 {wishlist.length}
               </span>
             )}
@@ -143,13 +143,13 @@ function ShopInner() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search pieces…"
-              className="rounded-full border-border bg-burgundy-light pl-10"
+              className="rounded-full border-border bg-card pl-10"
             />
           </div>
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 shrink-0 text-muted-foreground" />
             <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-              <SelectTrigger className="w-44 rounded-full bg-burgundy-light">
+              <SelectTrigger className="w-44 rounded-full bg-card">
                 <SelectValue placeholder="Sort by" />
               </SelectTrigger>
               <SelectContent>
@@ -165,7 +165,7 @@ function ShopInner() {
       </div>
 
       <p className="mt-6 text-sm text-muted-foreground">
-        Showing <span className="font-bold text-mint">{filtered.length}</span>{" "}
+        Showing <span className="font-bold text-aqua-dark">{filtered.length}</span>{" "}
         {filtered.length === 1 ? "piece" : "pieces"}
         {category !== "All" && (
           <>
@@ -183,10 +183,10 @@ function ShopInner() {
       ) : filtered.length === 0 ? (
         <div className="mt-10 flex flex-col items-center gap-4 rounded-3xl bg-card px-6 py-20 text-center ring-1 ring-border/70">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
-            <Search className="h-7 w-7 text-mint/60" />
+            <Search className="h-7 w-7 text-coral/60" />
           </span>
           <div>
-            <p className="font-serif text-2xl font-semibold text-mint">
+            <p className="font-serif text-2xl font-semibold text-aqua-dark">
               Nothing matches — yet
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -194,7 +194,7 @@ function ShopInner() {
             </p>
           </div>
           <Button
-            className="rounded-full bg-burgundy-light text-mint hover:bg-burgundy"
+            className="rounded-full bg-aqua text-white hover:bg-aqua-dark"
             onClick={() => {
               setQuery("");
               setCategory("All");

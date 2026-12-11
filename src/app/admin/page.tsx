@@ -36,18 +36,18 @@ function StatCard({
     <Card className="rounded-3xl border-border/70 bg-card shadow-sm">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground">{label}</CardTitle>
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-burgundy-light/10">
-          <Icon className="h-4.5 w-4.5 text-mint" />
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-aqua/10">
+          <Icon className="h-4.5 w-4.5 text-coral" />
         </span>
       </CardHeader>
       <CardContent>
-        <p className="font-serif text-3xl font-bold text-mint">{value}</p>
+        <p className="font-serif text-3xl font-bold text-aqua-dark">{value}</p>
         <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
           {trend !== undefined && (
             <span
               className={cn(
                 "flex items-center gap-0.5 font-bold",
-                trend >= 0 ? "text-mint" : "text-destructive"
+                trend >= 0 ? "text-aqua" : "text-destructive"
               )}
             >
               {trend >= 0 ? (
@@ -126,10 +126,10 @@ export default function AdminDashboardPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">
+          <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">
             Owner Dashboard
           </p>
-          <h1 className="mt-1.5 font-serif text-4xl font-bold text-mint">
+          <h1 className="mt-1.5 font-serif text-4xl font-bold text-aqua-dark">
             Good day, Boss
           </h1>
           <p className="mt-1 text-muted-foreground">
@@ -138,7 +138,7 @@ export default function AdminDashboardPage() {
         </div>
         <Button
           asChild
-          className="rounded-full bg-burgundy-light text-mint shadow-md shadow-black/25 hover:bg-burgundy"
+          className="rounded-full bg-aqua text-white shadow-md shadow-black/25 hover:bg-aqua-dark"
         >
           <Link href="/admin/sales">
             <TrendingUp className="h-4 w-4" /> Open Sales Tracker
@@ -181,8 +181,8 @@ export default function AdminDashboardPage() {
         {/* Recent orders */}
         <Card className="rounded-3xl border-border/70 bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="font-serif text-xl text-mint">Recent Orders</CardTitle>
-            <Button asChild variant="ghost" size="sm" className="text-mint hover:bg-secondary">
+            <CardTitle className="font-serif text-xl text-aqua-dark">Recent Orders</CardTitle>
+            <Button asChild variant="ghost" size="sm" className="text-coral-dark hover:bg-secondary">
               <Link href="/admin/orders">
                 View all <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -201,7 +201,7 @@ export default function AdminDashboardPage() {
                     className="flex items-center justify-between gap-3 rounded-2xl bg-secondary/60 px-4 py-3"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-mint">
+                      <p className="truncate text-sm font-semibold text-aqua-dark">
                         {o.customerName}
                       </p>
                       <p className="text-xs text-muted-foreground">
@@ -211,11 +211,11 @@ export default function AdminDashboardPage() {
                     <div className="flex shrink-0 items-center gap-2">
                       <Badge
                         variant="secondary"
-                        className="rounded-full bg-burgundy-light text-mint ring-1 ring-border"
+                        className="rounded-full bg-aqua text-white ring-1 ring-border"
                       >
                         {o.status}
                       </Badge>
-                      <span className="font-bold text-mint">{formatINR(o.total)}</span>
+                      <span className="font-bold text-aqua-dark">{formatINR(o.total)}</span>
                     </div>
                   </li>
                 ))}
@@ -227,12 +227,12 @@ export default function AdminDashboardPage() {
         {/* Low stock */}
         <Card className="rounded-3xl border-border/70 bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="font-serif text-xl text-mint">Low Stock Alert</CardTitle>
+            <CardTitle className="font-serif text-xl text-aqua-dark">Low Stock Alert</CardTitle>
             <Button
               asChild
               variant="ghost"
               size="sm"
-              className="text-mint hover:bg-secondary"
+              className="text-coral-dark hover:bg-secondary"
             >
               <Link href="/admin/products">
                 Manage stock <ArrowRight className="h-3.5 w-3.5" />
@@ -258,7 +258,7 @@ export default function AdminDashboardPage() {
                       className="h-11 w-9 shrink-0 rounded-lg object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-mint">{p.name}</p>
+                      <p className="truncate text-sm font-semibold text-aqua-dark">{p.name}</p>
                       <p className="text-xs text-muted-foreground">{p.category}</p>
                     </div>
                     <Badge
@@ -266,7 +266,7 @@ export default function AdminDashboardPage() {
                         "rounded-full",
                         p.stock === 0
                           ? "bg-destructive text-destructive-foreground"
-                          : "bg-mint text-burgundy-dark"
+                          : "bg-coral text-white"
                       )}
                     >
                       {p.stock === 0 ? "Sold out" : `${p.stock} left`}
@@ -283,7 +283,7 @@ export default function AdminDashboardPage() {
       {topProducts.length > 0 && (
         <Card className="mt-6 rounded-3xl border-border/70 bg-card shadow-sm">
           <CardHeader>
-            <CardTitle className="font-serif text-xl text-mint">
+            <CardTitle className="font-serif text-xl text-aqua-dark">
               Top Sellers (from orders)
             </CardTitle>
           </CardHeader>
@@ -294,10 +294,10 @@ export default function AdminDashboardPage() {
                   key={t.name}
                   className="rounded-2xl bg-secondary/60 p-4 text-center"
                 >
-                  <p className="font-serif text-2xl font-bold text-mint">#{i + 1}</p>
-                  <p className="mt-1 truncate text-sm font-semibold text-mint">{t.name}</p>
+                  <p className="font-serif text-2xl font-bold text-aqua-dark">#{i + 1}</p>
+                  <p className="mt-1 truncate text-sm font-semibold text-aqua-dark">{t.name}</p>
                   <p className="text-xs text-muted-foreground">{t.qty} sold</p>
-                  <p className="mt-1 font-bold text-mint">{formatINR(t.revenue)}</p>
+                  <p className="mt-1 font-bold text-aqua-dark">{formatINR(t.revenue)}</p>
                 </div>
               ))}
             </div>
@@ -317,16 +317,16 @@ export default function AdminDashboardPage() {
             <Link
               key={a.label}
               href={a.href}
-              className="group flex items-center gap-4 rounded-3xl bg-burgundy-light p-5 text-mint shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
+              className="group flex items-center gap-4 rounded-3xl bg-card p-5 text-aqua-dark shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mint text-burgundy-dark">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-coral text-white">
                 <Icon className="h-5 w-5" />
               </span>
               <span className="flex-1">
                 <span className="block font-semibold">{a.label}</span>
-                <span className="block text-sm text-mint/70">{a.desc}</span>
+                <span className="block text-sm text-foreground/60">{a.desc}</span>
               </span>
-              <ArrowRight className="h-4 w-4 text-mint-light transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 text-coral-dark transition-transform group-hover:translate-x-1" />
             </Link>
           );
         })}

@@ -153,15 +153,15 @@ export default function AdminSalesPage() {
 
   return (
     <div>
-      <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">Owner Control</p>
-      <h1 className="mt-1.5 font-serif text-4xl font-bold text-mint">Sales Tracker</h1>
+      <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">Owner Control</p>
+      <h1 className="mt-1.5 font-serif text-4xl font-bold text-aqua-dark">Sales Tracker</h1>
       <p className="mt-1 text-muted-foreground">
         Revenue, orders and units — by day, week, month and year.
       </p>
 
       {/* Range selector */}
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <CalendarDays className="h-4.5 w-4.5 text-mint" />
+        <CalendarDays className="h-4.5 w-4.5 text-coral" />
         {RANGES.map((r) => (
           <button
             key={r.id}
@@ -170,8 +170,8 @@ export default function AdminSalesPage() {
             className={cn(
               "rounded-full px-5 py-2.5 text-sm font-semibold transition-all",
               range === r.id
-                ? "bg-burgundy-light text-mint shadow-md shadow-black/25"
-                : "bg-card text-foreground/70 ring-1 ring-border hover:text-mint"
+                ? "bg-aqua text-white shadow-md shadow-black/25"
+                : "bg-card text-foreground/70 ring-1 ring-border hover:text-coral-dark"
             )}
           >
             {r.label}
@@ -186,18 +186,18 @@ export default function AdminSalesPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Revenue · {label}
             </CardTitle>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-burgundy-light/10">
-              <IndianRupee className="h-4.5 w-4.5 text-mint" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-aqua/10">
+              <IndianRupee className="h-4.5 w-4.5 text-coral" />
             </span>
           </CardHeader>
           <CardContent>
-            <p className="font-serif text-3xl font-bold text-mint">
+            <p className="font-serif text-3xl font-bold text-aqua-dark">
               {formatINR(current.revenue)}
             </p>
             <p
               className={cn(
                 "mt-1 flex items-center gap-1 text-xs font-bold",
-                revTrend >= 0 ? "text-mint" : "text-destructive"
+                revTrend >= 0 ? "text-aqua" : "text-destructive"
               )}
             >
               {revTrend >= 0 ? (
@@ -213,18 +213,18 @@ export default function AdminSalesPage() {
         <Card className="rounded-3xl border-border/70 bg-card shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Orders</CardTitle>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-burgundy-light/10">
-              <ShoppingBag className="h-4.5 w-4.5 text-mint" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-aqua/10">
+              <ShoppingBag className="h-4.5 w-4.5 text-coral" />
             </span>
           </CardHeader>
           <CardContent>
-            <p className="font-serif text-3xl font-bold text-mint">
+            <p className="font-serif text-3xl font-bold text-aqua-dark">
               {current.orders.toLocaleString("en-IN")}
             </p>
             <p
               className={cn(
                 "mt-1 flex items-center gap-1 text-xs font-bold",
-                ordTrend >= 0 ? "text-mint" : "text-destructive"
+                ordTrend >= 0 ? "text-aqua" : "text-destructive"
               )}
             >
               {ordTrend >= 0 ? (
@@ -242,12 +242,12 @@ export default function AdminSalesPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Avg. Order Value
             </CardTitle>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-burgundy-light/10">
-              <TrendingUp className="h-4.5 w-4.5 text-mint" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-aqua/10">
+              <TrendingUp className="h-4.5 w-4.5 text-coral" />
             </span>
           </CardHeader>
           <CardContent>
-            <p className="font-serif text-3xl font-bold text-mint">
+            <p className="font-serif text-3xl font-bold text-aqua-dark">
               {formatINR(avgOrder)}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -260,7 +260,7 @@ export default function AdminSalesPage() {
       {/* Revenue chart */}
       <Card className="mt-6 rounded-3xl border-border/70 bg-card shadow-sm">
         <CardHeader>
-          <CardTitle className="font-serif text-xl text-mint">
+          <CardTitle className="font-serif text-xl text-aqua-dark">
             Revenue Trend — {RANGES.find((r) => r.id === range)?.label}
           </CardTitle>
         </CardHeader>
@@ -274,7 +274,7 @@ export default function AdminSalesPage() {
                     <stop offset="100%" stopColor="#A8C3B2" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#6E3542" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#D7E8E4" vertical={false} />
                 <XAxis
                   dataKey="label"
                   tick={{ fontSize: 11, fill: "#A8C3B2" }}
@@ -301,7 +301,7 @@ export default function AdminSalesPage() {
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#A8C3B2"
+                  stroke="#14B8A6"
                   strokeWidth={2.5}
                   fill="url(#revFill)"
                 />
@@ -314,7 +314,7 @@ export default function AdminSalesPage() {
       {/* Orders bar chart */}
       <Card className="mt-6 rounded-3xl border-border/70 bg-card shadow-sm">
         <CardHeader>
-          <CardTitle className="font-serif text-xl text-mint">
+          <CardTitle className="font-serif text-xl text-aqua-dark">
             Orders — {RANGES.find((r) => r.id === range)?.label}
           </CardTitle>
         </CardHeader>
@@ -322,7 +322,7 @@ export default function AdminSalesPage() {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#6E3542" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#D7E8E4" vertical={false} />
                 <XAxis
                   dataKey="label"
                   tick={{ fontSize: 11, fill: "#A8C3B2" }}
@@ -345,7 +345,7 @@ export default function AdminSalesPage() {
                     fontSize: 13,
                   }}
                 />
-                <Bar dataKey="orders" fill="#B84A5E" radius={[8, 8, 0, 0]} maxBarSize={44} />
+                <Bar dataKey="orders" fill="#FF7A59" radius={[8, 8, 0, 0]} maxBarSize={44} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -355,7 +355,7 @@ export default function AdminSalesPage() {
       {/* Daily breakdown table */}
       <Card className="mt-6 rounded-3xl border-border/70 bg-card shadow-sm">
         <CardHeader>
-          <CardTitle className="font-serif text-xl text-mint">
+          <CardTitle className="font-serif text-xl text-aqua-dark">
             Last 10 Days Breakdown
           </CardTitle>
         </CardHeader>
@@ -383,7 +383,7 @@ export default function AdminSalesPage() {
                           month: "short",
                         })}
                       </TableCell>
-                      <TableCell className="text-right font-bold text-mint">
+                      <TableCell className="text-right font-bold text-aqua-dark">
                         {formatINR(r.revenue)}
                       </TableCell>
                       <TableCell className="text-right">{r.orders}</TableCell>

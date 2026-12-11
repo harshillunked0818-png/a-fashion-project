@@ -23,13 +23,13 @@ export function CartDrawer({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="flex w-full max-w-md flex-col bg-burgundy-light p-0">
+      <SheetContent side="right" className="flex w-full max-w-md flex-col bg-card p-0">
         <SheetHeader className="border-b border-border px-6 py-5">
-          <SheetTitle className="flex items-center gap-2 font-serif text-xl text-mint">
-            <ShoppingBag className="h-5 w-5 text-mint" />
+          <SheetTitle className="flex items-center gap-2 font-serif text-xl text-aqua-dark">
+            <ShoppingBag className="h-5 w-5 text-coral" />
             Your Bag
             {cartCount > 0 && (
-              <span className="rounded-full bg-burgundy-light px-2.5 py-0.5 text-xs font-bold text-mint">
+              <span className="rounded-full bg-coral px-2.5 py-0.5 text-xs font-bold text-white">
                 {cartCount}
               </span>
             )}
@@ -39,10 +39,10 @@ export function CartDrawer({
         {cart.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-secondary">
-              <ShoppingBag className="h-9 w-9 text-mint/60" />
+              <ShoppingBag className="h-9 w-9 text-coral/60" />
             </span>
             <div>
-              <p className="font-serif text-xl font-semibold text-mint">
+              <p className="font-serif text-xl font-semibold text-aqua-dark">
                 Your bag is empty
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -51,7 +51,7 @@ export function CartDrawer({
             </div>
             <Button
               asChild
-              className="rounded-full bg-burgundy-light px-6 text-mint hover:bg-burgundy"
+              className="rounded-full bg-aqua px-6 text-white hover:bg-aqua-dark"
               onClick={() => onOpenChange(false)}
             >
               <Link href="/shop">Continue Shopping</Link>
@@ -60,20 +60,20 @@ export function CartDrawer({
         ) : (
           <>
             <div className="border-b border-border bg-secondary/60 px-6 py-4">
-              <p className="flex items-center gap-2 text-sm font-medium text-mint">
-                <Truck className="h-4 w-4 text-mint" />
+              <p className="flex items-center gap-2 text-sm font-medium text-aqua-dark">
+                <Truck className="h-4 w-4 text-coral" />
                 {away > 0 ? (
                   <>
-                    Add <span className="font-bold text-mint">{formatINR(away)}</span> more for
+                    Add <span className="font-bold text-aqua-dark">{formatINR(away)}</span> more for
                     free shipping
                   </>
                 ) : (
-                  <span className="font-semibold text-mint">
+                  <span className="font-semibold text-coral-dark">
                     You&apos;ve unlocked free shipping
                   </span>
                 )}
               </p>
-              <Progress value={progress} className="mt-2.5 h-2 bg-burgundy-light [&>div]:bg-mint" />
+              <Progress value={progress} className="mt-2.5 h-2 bg-secondary [&>div]:bg-aqua" />
             </div>
 
             <div className="flex-1 overflow-y-auto px-6 py-4">
@@ -91,7 +91,7 @@ export function CartDrawer({
                     />
                     <div className="flex min-w-0 flex-1 flex-col">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="truncate font-serif text-[15px] font-semibold text-mint">
+                        <p className="truncate font-serif text-[15px] font-semibold text-aqua-dark-dark">
                           {item.name}
                         </p>
                         <button
@@ -114,7 +114,7 @@ export function CartDrawer({
                             onClick={() =>
                               updateQty(item.productId, item.size, item.color, item.qty - 1)
                             }
-                            className="flex h-7 w-7 items-center justify-center rounded-full bg-burgundy-light shadow-sm transition hover:bg-card"
+                            className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary shadow-sm transition hover:bg-aqua/20"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -125,12 +125,12 @@ export function CartDrawer({
                             onClick={() =>
                               updateQty(item.productId, item.size, item.color, item.qty + 1)
                             }
-                            className="flex h-7 w-7 items-center justify-center rounded-full bg-burgundy-light shadow-sm transition hover:bg-card"
+                            className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary shadow-sm transition hover:bg-aqua/20"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <p className="font-bold text-mint">
+                        <p className="font-bold text-aqua-dark">
                           {formatINR(item.price * item.qty)}
                         </p>
                       </div>
@@ -143,7 +143,7 @@ export function CartDrawer({
             <div className="border-t border-border px-6 py-5">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Subtotal</span>
-                <span className="text-lg font-bold text-mint">
+                <span className="text-lg font-bold text-aqua-dark">
                   {formatINR(cartSubtotal)}
                 </span>
               </div>
@@ -152,7 +152,7 @@ export function CartDrawer({
               </p>
               <Button
                 asChild
-                className="mt-4 w-full rounded-full bg-burgundy-light py-6 text-base font-semibold text-mint shadow-lg shadow-black/25 hover:bg-burgundy"
+                className="mt-4 w-full rounded-full bg-aqua py-6 text-base font-semibold text-white shadow-lg shadow-black/20 hover:bg-aqua-dark"
                 onClick={() => onOpenChange(false)}
               >
                 <Link href="/checkout">
@@ -163,7 +163,7 @@ export function CartDrawer({
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
-                className="mt-3 w-full text-center text-sm font-medium text-mint hover:underline"
+                className="mt-3 w-full text-center text-sm font-medium text-coral-dark hover:underline"
               >
                 Continue shopping
               </button>

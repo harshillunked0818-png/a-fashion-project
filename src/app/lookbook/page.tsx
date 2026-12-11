@@ -22,22 +22,22 @@ export default function LookbookPage() {
             alt="Lookbook campaign"
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-burgundy-light/55" />
+          <div className="absolute inset-0 bg-aqua/55" />
         </div>
         <div className="relative mx-auto flex max-w-7xl flex-col items-center px-4 py-24 text-center sm:px-6 lg:px-8">
-          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.3em] text-mint-light uppercase">
+          <p className="flex items-center gap-2 text-xs font-bold tracking-[0.3em] text-coral-light uppercase">
             <Sparkles className="h-4 w-4" /> The Lookbook <Sparkles className="h-4 w-4" />
           </p>
-          <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-tight font-bold text-mint sm:text-6xl">
-            Moments, dressed <span className="text-mint-light italic">beautifully</span>
+          <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-tight font-bold text-white sm:text-6xl">
+            Moments, dressed <span className="text-coral-light italic">beautifully</span>
           </h1>
-          <p className="mt-4 max-w-xl text-mint/85">
+          <p className="mt-4 max-w-xl text-white/85">
             Our featured pieces, styled as stories. Tap any look to make it yours — each one is a
             limited run.
           </p>
           <Button
             asChild
-            className="mt-8 rounded-full bg-mint px-8 py-5 font-bold text-burgundy-dark shadow-xl hover:bg-mint-light"
+            className="mt-8 rounded-full bg-coral px-8 py-5 font-bold text-white shadow-xl hover:bg-coral-dark"
           >
             <Link href="/shop">
               Shop the Looks <ArrowRight className="h-4 w-4" />
@@ -50,10 +50,10 @@ export default function LookbookPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">
+            <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">
               Featured stories
             </p>
-            <h2 className="mt-2 font-serif text-4xl font-bold text-mint">
+            <h2 className="mt-2 font-serif text-4xl font-bold text-aqua-dark">
               This season&apos;s icons
             </h2>
           </div>
@@ -71,7 +71,7 @@ export default function LookbookPage() {
           </div>
         ) : featured.length === 0 ? (
           <div className="mt-10 rounded-3xl bg-card px-6 py-16 text-center ring-1 ring-border/70">
-            <p className="font-serif text-2xl font-semibold text-mint">
+            <p className="font-serif text-2xl font-semibold text-aqua-dark">
               New stories coming soon
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -91,17 +91,17 @@ export default function LookbookPage() {
 
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="rounded-[2rem] bg-burgundy-light px-8 py-12 text-center shadow-xl">
-          <h2 className="mx-auto max-w-2xl font-serif text-3xl font-bold text-mint sm:text-4xl">
-            Your story starts with <span className="text-mint-light italic">one piece</span>
+        <div className="rounded-[2rem] bg-aqua px-8 py-12 text-center shadow-xl">
+          <h2 className="mx-auto max-w-2xl font-serif text-3xl font-bold text-white sm:text-4xl">
+            Your story starts with <span className="text-coral-light italic">one piece</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-mint/75">
-            Use code <span className="font-bold text-mint-light">WELCOME10</span> for 10% off your
+          <p className="mx-auto mt-3 max-w-lg text-white/85">
+            Use code <span className="font-bold text-coral-light">WELCOME10</span> for 10% off your
             first order, plus free shipping over ₹4,999.
           </p>
           <Button
             asChild
-            className="mt-7 rounded-full bg-mint px-8 py-5 font-bold text-burgundy-dark shadow-lg hover:bg-mint-light"
+            className="mt-7 rounded-full bg-coral px-8 py-5 font-bold text-white shadow-lg hover:bg-coral-dark"
           >
             <Link href="/shop">
               Shop Now <ArrowRight className="h-4 w-4" />

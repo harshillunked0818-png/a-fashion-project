@@ -43,29 +43,29 @@ export function ProductCard({ product }: { product: Product }) {
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
         </div>
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-burgundy-dark/35 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-aqua-dark/35 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           {product.isNew && (
-            <Badge className="rounded-full bg-mint px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-burgundy-dark uppercase shadow">
+            <Badge className="rounded-full bg-coral px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase shadow">
               New In
             </Badge>
           )}
           {product.bestseller && (
-            <Badge className="rounded-full bg-burgundy-light px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-mint uppercase shadow">
+            <Badge className="rounded-full bg-aqua px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase shadow">
               Bestseller
             </Badge>
           )}
           {off && (
-            <Badge className="rounded-full bg-burgundy-light px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-mint uppercase shadow">
+            <Badge className="rounded-full bg-aqua px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase shadow">
               −{off}%
             </Badge>
           )}
         </div>
 
         {soldOut && (
-          <div className="absolute inset-0 flex items-center justify-center bg-burgundy-light/60 backdrop-blur-[2px]">
-            <span className="rounded-full bg-burgundy-light px-4 py-1.5 text-xs font-bold tracking-[0.2em] text-mint uppercase">
+          <div className="absolute inset-0 flex items-center justify-center bg-aqua/60 backdrop-blur-[2px]">
+            <span className="rounded-full bg-aqua px-4 py-1.5 text-xs font-bold tracking-[0.2em] text-white uppercase">
               Sold Out
             </span>
           </div>
@@ -84,8 +84,8 @@ export function ProductCard({ product }: { product: Product }) {
         className={cn(
           "absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full shadow-md transition-all hover:scale-110",
           wished
-            ? "bg-burgundy-light text-mint"
-            : "bg-burgundy-light/95 text-mint hover:bg-burgundy"
+            ? "bg-aqua text-white"
+            : "bg-white/95 text-aqua-dark hover:bg-white"
         )}
       >
         <Heart className={cn("h-4.5 w-4.5", wished && "fill-current")} />
@@ -93,18 +93,18 @@ export function ProductCard({ product }: { product: Product }) {
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] font-bold tracking-[0.22em] text-mint uppercase">
+          <span className="text-[10px] font-bold tracking-[0.22em] text-coral-dark uppercase">
             {product.category}
           </span>
           <span className="flex items-center gap-1 text-xs font-semibold text-foreground/80">
-            <Star className="h-3.5 w-3.5 fill-mint text-mint" />
+            <Star className="h-3.5 w-3.5 fill-coral text-coral" />
             {product.rating.toFixed(1)}
             <span className="font-normal text-muted-foreground">({product.reviews})</span>
           </span>
         </div>
 
         <Link href={`/product/${product.id}`}>
-          <h3 className="mt-1.5 font-serif text-lg leading-snug font-semibold text-mint transition-colors hover:text-mint">
+          <h3 className="mt-1.5 font-serif text-lg leading-snug font-semibold text-aqua-dark transition-colors hover:text-coral-dark">
             {product.name}
           </h3>
         </Link>
@@ -113,7 +113,7 @@ export function ProductCard({ product }: { product: Product }) {
         </p>
 
         <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-lg font-bold text-mint">{formatINR(product.price)}</span>
+          <span className="text-lg font-bold text-aqua-dark">{formatINR(product.price)}</span>
           {product.compareAtPrice && (
             <span className="text-sm text-muted-foreground line-through">
               {formatINR(product.compareAtPrice)}
@@ -132,7 +132,7 @@ export function ProductCard({ product }: { product: Product }) {
           ))}
           <span className="ml-1 text-xs text-muted-foreground">
             {product.stock <= 5 && !soldOut ? (
-              <span className="font-semibold text-mint">Only {product.stock} left</span>
+              <span className="font-semibold text-coral-dark">Only {product.stock} left</span>
             ) : (
               `${product.colors.length} colours`
             )}
@@ -142,7 +142,7 @@ export function ProductCard({ product }: { product: Product }) {
         <Button
           onClick={quickAdd}
           disabled={soldOut}
-          className="mt-4 w-full rounded-full bg-burgundy-light text-mint shadow-md shadow-black/20 transition-all hover:bg-burgundy disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none"
+          className="mt-4 w-full rounded-full bg-aqua text-white shadow-md shadow-black/20 transition-all hover:bg-aqua-dark disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none"
         >
           <ShoppingBag className="h-4 w-4" />
           {soldOut ? "Sold Out" : "Add to Bag"}

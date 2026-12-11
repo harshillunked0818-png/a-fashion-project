@@ -39,8 +39,8 @@ export default function AdminDiscountsPage() {
 
   return (
     <div>
-      <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">Owner Control</p>
-      <h1 className="mt-1.5 font-serif text-4xl font-bold text-mint">Discount Codes</h1>
+      <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">Owner Control</p>
+      <h1 className="mt-1.5 font-serif text-4xl font-bold text-aqua-dark">Discount Codes</h1>
       <p className="mt-1 text-muted-foreground">
         Create promo codes customers can apply at checkout. Toggle them on or off anytime.
       </p>
@@ -48,8 +48,8 @@ export default function AdminDiscountsPage() {
       {/* Create form */}
       <Card className="mt-6 rounded-3xl border-border/70 bg-card shadow-sm">
         <CardContent className="p-6">
-          <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-mint">
-            <BadgePercent className="h-5 w-5 text-mint" /> New Discount Code
+          <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-aqua-dark">
+            <BadgePercent className="h-5 w-5 text-coral" /> New Discount Code
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_140px_1fr_auto] sm:items-end">
             <div>
@@ -58,7 +58,7 @@ export default function AdminDiscountsPage() {
                 value={form.code}
                 onChange={(e) => setForm((f) => ({ ...f, code: e.target.value.toUpperCase() }))}
                 placeholder="e.g. FESTIVE25"
-                className="mt-1.5 rounded-xl bg-burgundy-light uppercase"
+                className="mt-1.5 rounded-xl bg-card uppercase"
               />
             </div>
             <div>
@@ -70,7 +70,7 @@ export default function AdminDiscountsPage() {
                 value={form.percent}
                 onChange={(e) => setForm((f) => ({ ...f, percent: e.target.value }))}
                 placeholder="20"
-                className="mt-1.5 rounded-xl bg-burgundy-light"
+                className="mt-1.5 rounded-xl bg-card"
               />
             </div>
             <div>
@@ -79,12 +79,12 @@ export default function AdminDiscountsPage() {
                 value={form.description}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="20% off sitewide"
-                className="mt-1.5 rounded-xl bg-burgundy-light"
+                className="mt-1.5 rounded-xl bg-card"
               />
             </div>
             <Button
               onClick={create}
-              className="rounded-full bg-burgundy-light px-6 text-mint shadow-md shadow-black/25 hover:bg-burgundy"
+              className="rounded-full bg-aqua px-6 text-white shadow-md shadow-black/20 hover:bg-aqua-dark"
             >
               <Plus className="h-4 w-4" /> Create
             </Button>
@@ -101,8 +101,8 @@ export default function AdminDiscountsPage() {
         </div>
       ) : discounts.length === 0 ? (
         <div className="mt-8 rounded-3xl bg-card px-6 py-16 text-center ring-1 ring-border/70">
-          <BadgePercent className="mx-auto h-10 w-10 text-mint/50" />
-          <p className="mt-3 font-serif text-2xl font-semibold text-mint">
+          <BadgePercent className="mx-auto h-10 w-10 text-coral/50" />
+          <p className="mt-3 font-serif text-2xl font-semibold text-aqua-dark">
             No discount codes yet
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -116,22 +116,22 @@ export default function AdminDiscountsPage() {
               key={d.code}
               className="flex flex-wrap items-center gap-4 rounded-3xl bg-card p-5 shadow-sm ring-1 ring-border/70"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-burgundy-light/10">
-                <BadgePercent className="h-6 w-6 text-mint" />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-aqua/10">
+                <BadgePercent className="h-6 w-6 text-coral" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-lg font-bold tracking-wide text-mint">
+                  <span className="font-mono text-lg font-bold tracking-wide text-aqua-dark">
                     {d.code}
                   </span>
-                  <Badge className="rounded-full bg-mint text-burgundy-dark">
+                  <Badge className="rounded-full bg-coral text-white">
                     {d.percent}% OFF
                   </Badge>
                   <Badge
                     variant="secondary"
                     className={
                       d.active
-                        ? "rounded-full bg-mint/15 text-mint-light"
+                        ? "rounded-full bg-coral/15 text-coral-dark"
                         : "rounded-full bg-muted text-muted-foreground"
                     }
                   >

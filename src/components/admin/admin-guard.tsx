@@ -23,8 +23,8 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
 
   if (!hydrated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-burgundy-dark">
-        <p className="flex items-center gap-2 text-sm font-medium tracking-[0.2em] text-mint uppercase">
+      <div className="flex min-h-screen items-center justify-center bg-secondary">
+        <p className="flex items-center gap-2 text-sm font-medium tracking-[0.2em] text-aqua-dark uppercase">
           <Lock className="h-4 w-4" /> Checking access…
         </p>
       </div>
@@ -33,8 +33,8 @@ export function AdminGuard({ children }: { children: React.ReactNode }) {
 
   if (!currentOwner && !isSignInPage) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-burgundy-dark">
-        <p className="flex items-center gap-2 text-sm font-medium tracking-[0.2em] text-mint uppercase">
+      <div className="flex min-h-screen items-center justify-center bg-secondary">
+        <p className="flex items-center gap-2 text-sm font-medium tracking-[0.2em] text-aqua-dark uppercase">
           <Lock className="h-4 w-4" /> Redirecting to sign in…
         </p>
       </div>

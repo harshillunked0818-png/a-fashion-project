@@ -47,8 +47,8 @@ export default function AdminSettingsPage() {
 
   return (
     <div>
-      <p className="text-xs font-bold tracking-[0.26em] text-mint uppercase">Owner Control</p>
-      <h1 className="mt-1.5 font-serif text-4xl font-bold text-mint">Store Settings</h1>
+      <p className="text-xs font-bold tracking-[0.26em] text-coral-dark uppercase">Owner Control</p>
+      <h1 className="mt-1.5 font-serif text-4xl font-bold text-aqua-dark">Store Settings</h1>
       <p className="mt-1 text-muted-foreground">
         Control what customers see and how they pay — changes apply instantly.
       </p>
@@ -57,16 +57,16 @@ export default function AdminSettingsPage() {
         {/* General */}
         <Card className="rounded-3xl border-border/70 bg-card shadow-sm">
           <CardHeader>
-            <CardTitle className="font-serif text-xl text-mint">General</CardTitle>
+            <CardTitle className="font-serif text-xl text-aqua-dark">General</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
               <Label>Store name</Label>
-              <Input value={form.storeName} onChange={set("storeName")} className="mt-1.5 rounded-xl bg-burgundy-light" />
+              <Input value={form.storeName} onChange={set("storeName")} className="mt-1.5 rounded-xl bg-card" />
             </div>
             <div>
               <Label>Announcement bar text</Label>
-              <Input value={form.announcement} onChange={set("announcement")} className="mt-1.5 rounded-xl bg-burgundy-light" />
+              <Input value={form.announcement} onChange={set("announcement")} className="mt-1.5 rounded-xl bg-card" />
               <p className="mt-1 text-xs text-muted-foreground">
                 Shown at the very top of every storefront page.
               </p>
@@ -74,11 +74,11 @@ export default function AdminSettingsPage() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label>Free shipping above (₹)</Label>
-                <Input type="number" min={0} value={form.freeShippingAbove} onChange={setNum("freeShippingAbove")} className="mt-1.5 rounded-xl bg-burgundy-light" />
+                <Input type="number" min={0} value={form.freeShippingAbove} onChange={setNum("freeShippingAbove")} className="mt-1.5 rounded-xl bg-card" />
               </div>
               <div>
                 <Label>Shipping fee (₹)</Label>
-                <Input type="number" min={0} value={form.shippingFee} onChange={setNum("shippingFee")} className="mt-1.5 rounded-xl bg-burgundy-light" />
+                <Input type="number" min={0} value={form.shippingFee} onChange={setNum("shippingFee")} className="mt-1.5 rounded-xl bg-card" />
               </div>
             </div>
           </CardContent>
@@ -87,12 +87,12 @@ export default function AdminSettingsPage() {
         {/* Payments */}
         <Card className="rounded-3xl border-border/70 bg-card shadow-sm">
           <CardHeader>
-            <CardTitle className="font-serif text-xl text-mint">Payment Gateway</CardTitle>
+            <CardTitle className="font-serif text-xl text-aqua-dark">Payment Gateway</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between rounded-2xl bg-secondary/70 p-4">
               <span className="flex items-center gap-3">
-                <CreditCard className="h-5 w-5 text-mint" />
+                <CreditCard className="h-5 w-5 text-coral" />
                 <span>
                   <span className="block font-semibold">Card payments</span>
                   <span className="block text-xs text-muted-foreground">Credit / debit cards</span>
@@ -105,7 +105,7 @@ export default function AdminSettingsPage() {
             </div>
             <div className="flex items-center justify-between rounded-2xl bg-secondary/70 p-4">
               <span className="flex items-center gap-3">
-                <Smartphone className="h-5 w-5 text-mint" />
+                <Smartphone className="h-5 w-5 text-coral" />
                 <span>
                   <span className="block font-semibold">UPI payments</span>
                   <span className="block text-xs text-muted-foreground">GPay, PhonePe, Paytm…</span>
@@ -118,7 +118,7 @@ export default function AdminSettingsPage() {
             </div>
             <div className="flex items-center justify-between rounded-2xl bg-secondary/70 p-4">
               <span className="flex items-center gap-3">
-                <Banknote className="h-5 w-5 text-mint" />
+                <Banknote className="h-5 w-5 text-coral" />
                 <span>
                   <span className="block font-semibold">Cash on Delivery</span>
                   <span className="block text-xs text-muted-foreground">Pay at the door</span>
@@ -131,7 +131,7 @@ export default function AdminSettingsPage() {
             </div>
             <div>
               <Label>Store UPI ID (for receiving payments)</Label>
-              <Input value={form.upiId} onChange={set("upiId")} className="mt-1.5 rounded-xl bg-burgundy-light" />
+              <Input value={form.upiId} onChange={set("upiId")} className="mt-1.5 rounded-xl bg-card" />
             </div>
           </CardContent>
         </Card>
@@ -140,7 +140,7 @@ export default function AdminSettingsPage() {
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Button
           onClick={save}
-          className="rounded-full bg-burgundy-light px-7 py-5 font-semibold text-mint shadow-md shadow-black/25 hover:bg-burgundy"
+          className="rounded-full bg-aqua px-7 py-5 font-semibold text-white shadow-md shadow-black/20 hover:bg-aqua-dark"
         >
           <Save className="h-4 w-4" /> Save Settings
         </Button>
@@ -156,9 +156,9 @@ export default function AdminSettingsPage() {
               <RotateCcw className="h-4 w-4" /> Reset Demo Store
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="rounded-3xl bg-burgundy-light">
+          <AlertDialogContent className="rounded-3xl bg-card">
             <AlertDialogHeader>
-              <AlertDialogTitle className="font-serif text-mint">
+              <AlertDialogTitle className="font-serif text-aqua-dark">
                 Reset the store?
               </AlertDialogTitle>
               <AlertDialogDescription>

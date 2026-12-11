@@ -38,17 +38,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-burgundy-light">
+    <div className="min-h-screen bg-background">
       <div className="flex">
         {/* Sidebar */}
-        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-burgundy-light text-mint lg:flex">
+        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-secondary text-foreground lg:flex">
           <div className="flex items-center gap-2.5 px-6 py-6">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mint font-serif text-lg font-bold text-burgundy-dark">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-coral font-serif text-lg font-bold text-white">
               A
             </span>
             <span className="leading-tight">
               <span className="block font-serif text-base font-bold">A Fashion Project</span>
-              <span className="text-[10px] font-semibold tracking-[0.24em] text-mint-light uppercase">
+              <span className="text-[10px] font-semibold tracking-[0.24em] text-coral-dark uppercase">
                 Owner Control
               </span>
             </span>
@@ -68,8 +68,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   className={cn(
                     "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-mint text-burgundy-dark shadow-md"
-                      : "text-mint/80 hover:bg-burgundy/10 hover:text-mint"
+                      ? "bg-coral text-white shadow-md"
+                      : "text-foreground/70 hover:bg-aqua/15 hover:text-aqua-dark"
                   )}
                 >
                   <Icon className="h-4.5 w-4.5" />
@@ -81,15 +81,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
           <div className="space-y-1 px-3 pb-6">
             {currentOwner && (
-              <div className="mb-3 flex items-center gap-3 rounded-2xl bg-burgundy-dark/50 px-3.5 py-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mint font-serif text-sm font-bold text-burgundy-dark">
+              <div className="mb-3 flex items-center gap-3 rounded-2xl bg-aqua/15 px-3.5 py-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-coral font-serif text-sm font-bold text-white">
                   {currentOwner.name.charAt(0).toUpperCase()}
                 </span>
                 <span className="min-w-0 leading-tight">
-                  <span className="block truncate text-sm font-semibold text-mint">
+                  <span className="block truncate text-sm font-semibold text-aqua-dark">
                     {currentOwner.name}
                   </span>
-                  <span className="block truncate text-[11px] text-mint/60">
+                  <span className="block truncate text-[11px] text-foreground/60">
                     {currentOwner.email}
                   </span>
                 </span>
@@ -97,7 +97,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             )}
             <Link
               href="/"
-              className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-mint/80 transition-colors hover:bg-burgundy/10 hover:text-mint"
+              className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-foreground/70 transition-colors hover:bg-aqua/15 hover:text-aqua-dark"
             >
               <Store className="h-4.5 w-4.5" />
               View Storefront
@@ -105,7 +105,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={handleSignOut}
-              className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-mint/80 transition-colors hover:bg-burgundy/10 hover:text-mint"
+              className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-foreground/70 transition-colors hover:bg-aqua/15 hover:text-aqua-dark"
             >
               <LogOut className="h-4.5 w-4.5" />
               Sign Out
@@ -116,10 +116,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {/* Main */}
         <div className="min-w-0 flex-1">
           {/* Mobile top bar */}
-          <div className="sticky top-0 z-30 border-b border-border bg-burgundy-light text-mint lg:hidden">
+          <div className="sticky top-0 z-30 border-b border-border bg-white text-foreground lg:hidden">
             <div className="flex items-center justify-between px-4 py-3">
               <span className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-mint font-serif text-sm font-bold text-burgundy-dark">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-coral font-serif text-sm font-bold text-white">
                   A
                 </span>
                 <span className="font-serif font-bold">Owner Control</span>
@@ -127,7 +127,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               <span className="flex items-center gap-2">
                 <Link
                   href="/"
-                  className="flex items-center gap-1.5 rounded-full bg-burgundy-light/10 px-3 py-1.5 text-xs font-semibold"
+                  className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-aqua-dark"
                 >
                   <Store className="h-3.5 w-3.5" /> Store
                 </Link>
@@ -135,7 +135,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={handleSignOut}
                   aria-label="Sign out"
-                  className="flex items-center gap-1.5 rounded-full bg-burgundy-light/10 px-3 py-1.5 text-xs font-semibold"
+                  className="flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-aqua-dark"
                 >
                   <LogOut className="h-3.5 w-3.5" /> Sign out
                 </button>
@@ -155,8 +155,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                     className={cn(
                       "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap",
                       active
-                        ? "bg-mint text-burgundy-dark"
-                        : "bg-burgundy-light/10 text-mint/85"
+                        ? "bg-coral text-white"
+                        : "bg-secondary text-foreground/70"
                     )}
                   >
                     <Icon className="h-3.5 w-3.5" />
